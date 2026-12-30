@@ -91,6 +91,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
 #powerFill{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#7fe3ff,#fff 60%,#ffe14d 88%,#ff8a3c);border-radius:99px}
 #rbest{font-size:clamp(13px,3.1vmin,24px);margin-top:1.6vmin;text-shadow:var(--sh);opacity:.95;min-height:1.2em}
 
+#mis{top:calc(2.4vmin + env(safe-area-inset-top));left:calc(2.6vmin + env(safe-area-inset-left));max-width:min(62vw,30em);display:none;text-shadow:var(--sh);font-size:clamp(12px,2.9vmin,21px);line-height:1.35}
+.s-ready #mis{display:block}
+#misH{color:#ffe14d;font-size:1.05em;margin-bottom:.15em}
+#misL div{font-weight:700;padding-left:1.2em;position:relative}
+#misL div:before{content:"";position:absolute;left:.15em;top:.42em;width:.55em;height:.55em;border-radius:50%;border:2px solid #fff}
+#rMis{font-size:clamp(12px,3vmin,22px);color:#1d6fb8;margin-top:clamp(4px,1.4vmin,12px)}
+#rMis:empty{display:none}
+#rMis:not(:empty)~#rTip{display:none}
+.pill.lock{opacity:.6}
+#bCanyon.act{background:#d9783f;color:#fff}
+
 /* ---------- fly hint ---------- */
 #hint{left:50%;bottom:calc(15vmin + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:clamp(15px,4vmin,30px);background:rgba(10,40,70,.55);padding:.35em 1em;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .4s}
 #hint.on{opacity:1}
@@ -134,7 +145,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
 #hbox{background:#fff;color:#1d3b57;border-radius:clamp(16px,4vmin,30px);padding:clamp(14px,3.6vmin,30px);max-width:94vw;max-height:94vh;overflow:auto;text-align:center;box-shadow:0 2vmin 5vmin rgba(10,40,70,.4)}
 #hbox h3{font-size:clamp(13px,3vmin,22px);color:#6b88a3;text-transform:uppercase;letter-spacing:.06em;margin:.3em 0 .5em}
 .sw{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(5px,1.5vmin,12px);margin-bottom:.6em}
-.sw button{width:clamp(52px,12.5vmin,92px);padding:.5em .1em;border-radius:1em;background:#eef5fb;font-size:clamp(9.5px,2.2vmin,16px);display:flex;flex-direction:column;align-items:center;gap:.4em;border:3px solid transparent}
+.sw button{width:clamp(48px,12.5vmin,92px);padding:.5em .1em;border-radius:1em;background:#eef5fb;font-size:clamp(9px,2.2vmin,16px);display:flex;flex-direction:column;align-items:center;gap:.4em;border:3px solid transparent}
 .sw button.sel{border-color:#ff5a3c;background:#fff3ee}
 .sw button.lock{opacity:.45}
 .sw button i{width:clamp(26px,7vmin,48px);height:clamp(26px,7vmin,48px);border-radius:50%;display:block;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
@@ -189,6 +200,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
     <div id="tbest"></div>
   </div>
 
+  <div id="mis"><div id="misH"></div><div id="misL"></div></div>
+
   <div id="ready">
     <div id="hold"></div>
     <div id="power"><div id="powerZone"></div><div id="powerFill"></div></div>
@@ -205,6 +218,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
         <div><b id="rCombo">0</b><span id="lCombo"></span></div>
         <div><b id="rPts">0</b><span id="lPts"></span></div>
       </div>
+      <div id="rMis"></div>
       <div id="rNew"></div>
       <div id="rTip"></div>
     </div>
@@ -217,6 +231,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
   </div>
   <div id="bar" data-ui>
     <button class="pill" id="bFree" data-ui></button>
+    <button class="pill" id="bCanyon" data-ui></button>
     <button class="pill" id="bDaily" data-ui></button>
     <button class="pill" id="bPlane" data-ui><i id="bPlaneDot"></i><span id="bPlaneT"></span></button>
   </div>
@@ -295,16 +310,27 @@ var STR = {
     first: '¡Primera marca!',
     stars: 'Estrellas', combo: 'Mejor combo', points: 'Puntos',
     again: 'Toca para volver a lanzar',
-    daily: 'Reto diario', free: 'Valle libre', today: 'Marca de hoy', dailyTag: 'Reto diario · {d}',
+    daily: 'Reto diario', free: 'Valle', today: 'Marca de hoy', dailyTag: 'Reto diario · {d}',
+    canyon: 'Cañón', newWorld: 'Mundo nuevo: Cañón', worldLock: 'Cañón: llega a {n} m (llevas {a} m)',
+    misTitle: 'Misiones · Nivel {l}', lvlUp: 'Nivel {l}: lanzas más fuerte',
+    m_dist: 'Vuela {n} m', m_stars: 'Estrellas en un vuelo: {n}', m_gold: 'Doradas en un vuelo: {n}', m_near: 'Casi-choques en un vuelo: {n}',
+    m_combo: 'Consigue un combo x{n}', m_therm: 'Térmicas en un vuelo: {n}', m_pts: 'Haz {n} puntos en un vuelo', m_nostar: 'Vuela {n} m sin coger estrellas',
+    m_perfect: 'Haz un lanzamiento perfecto', m_houses: 'Cruza entre dos casas', m_bridge: 'Pasa bajo un puente o arco', m_blades: 'Pasa entre las aspas',
+    m_tstars: 'Reúne {n} estrellas entre varios vuelos', m_canyon: 'Vuela {n} m en el Cañón',
     plane: 'Avión', colors: 'Colores', folds: 'Plegados', ok: 'Listo',
     unlocked: 'Nuevo: {x}', nextAt: 'Siguiente desbloqueo: {n} m', nextGoal: 'Siguiente: {x}',
-    trails: 'Estelas', trailOf: 'Estela {x}', hTip: 'Toca un candado para ver cómo se consigue',
+    trails: 'Estelas', trailOf: 'Estela {x}', hTip: 'Cada plegado vuela distinto y cada estela da una ayuda. Toca para ver cuál.',
     rq_dist: 'Llega a {n} m (tu máximo: {a} m)',
     rq_stars: 'Coge {n} estrellas en total ({a}/{n})', rq_nears: 'Haz {n} casi-choques en total ({a}/{n})',
     rq_days: 'Juega el reto diario {n} días distintos ({a}/{n})', rq_gold: 'Coge {n} estrellas doradas en total ({a}/{n})',
     rq_combo: 'Llega a combo x{n} en un vuelo (mejor: x{a})', rq_acro: 'Cruza entre dos casas, bajo el puente y entre las aspas ({a}/{n})',
     sh_stars: '★ {a}/{n}', sh_nears: 'Casi {a}/{n}', sh_days: 'Diario {a}/{n}', sh_gold: 'Oro {a}/{n}', sh_combo: 'Combo x{n}', sh_acro: 'Piruetas {a}/{n}',
     tr0: 'Blanca', tr1: 'Dorada', tr2: 'Fuego', tr3: 'Hielo', tr4: 'Chispas', tr5: 'Arcoíris', tr6: 'Acróbata',
+    fd0: 'Dardo: equilibrado', fd1: 'Planeador: planea más lejos, gira algo más lento', fd2: 'Aguja: más rápida y el viento la mueve menos',
+    fd3: 'Delta: gira mucho mejor y aprovecha más las térmicas', fd4: 'Halcón: planea mejor, corre más y gira mejor', fd5: 'Cometa: el mejor planeo y más térmica, pero el viento la empuja',
+    td0: 'Blanca: sin ayuda extra', td1: 'Dorada: imán, coges las estrellas desde más lejos', td2: 'Fuego: los casi-choques empujan el doble',
+    td3: 'Hielo: el combo aguanta 8 s en vez de 5', td4: 'Chispas: las doradas empujan un 50 % más', td5: 'Arcoíris: todos los puntos x1,5', td6: 'Acróbata: las piruetas dan el doble',
+    tipSlow: 'Dentro de una térmica, sube el morro: cuanto más despacio la cruces, más te eleva.',
     c_ground: 'Aterrizaje', c_water: '¡Al agua!', c_tree: 'Contra un árbol', c_house: 'Contra una casa', c_mill: 'Contra el molino', c_bridge: 'Contra el puente',
     tipStall: 'Baja el morro para ganar velocidad antes de subir.',
     tipThermal: 'Las columnas de hojas te elevan. Búscalas.',
@@ -312,7 +338,7 @@ var STR = {
     tipNear: 'Rozar árboles y casas da puntos y velocidad.',
     tipPower: 'Suelta con la barra arriba del todo para salir más rápido.',
     rotate: 'Gira el móvil', rotate2: 'Se juega en horizontal · toca para seguir así',
-    sk0: 'Rojo', sk1: 'Azul cielo', sk2: 'Limón', sk3: 'Menta', sk4: 'Rosa', sk5: 'Dorado', sk6: 'Violeta', sk7: 'Turquesa', sk8: 'Papel', sk9: 'Arcoíris',
+    sk0: 'Rojo', sk1: 'Azul cielo', sk2: 'Limón', sk3: 'Menta', sk4: 'Rosa', sk5: 'Dorado', sk6: 'Violeta', sk7: 'Turquesa', sk8: 'Papel', sk9: 'Noche', sk10: 'Arcoíris',
     fo0: 'Dardo', fo1: 'Planeador', fo2: 'Aguja', fo3: 'Delta', fo4: 'Halcón', fo5: 'Cometa',
     recSign: 'RÉCORD', combox: 'COMBO'
   },
@@ -329,16 +355,27 @@ var STR = {
     first: 'First mark!',
     stars: 'Stars', combo: 'Best combo', points: 'Points',
     again: 'Tap to throw again',
-    daily: 'Daily challenge', free: 'Free valley', today: "Today's best", dailyTag: 'Daily challenge · {d}',
+    daily: 'Daily challenge', free: 'Valley', today: "Today's best", dailyTag: 'Daily challenge · {d}',
+    canyon: 'Canyon', newWorld: 'New world: Canyon', worldLock: 'Canyon: reach {n} m (best so far {a} m)',
+    misTitle: 'Missions · Level {l}', lvlUp: 'Level {l}: stronger throw',
+    m_dist: 'Fly {n} m', m_stars: 'Stars in one flight: {n}', m_gold: 'Gold stars in one flight: {n}', m_near: 'Close calls in one flight: {n}',
+    m_combo: 'Get a x{n} combo', m_therm: 'Thermals in one flight: {n}', m_pts: 'Score {n} points in one flight', m_nostar: 'Fly {n} m without taking a star',
+    m_perfect: 'Do a perfect throw', m_houses: 'Fly between two houses', m_bridge: 'Fly under a bridge or arch', m_blades: 'Fly through the blades',
+    m_tstars: 'Gather {n} stars across flights', m_canyon: 'Fly {n} m in the Canyon',
     plane: 'Plane', colors: 'Colours', folds: 'Folds', ok: 'Done',
     unlocked: 'Unlocked: {x}', nextAt: 'Next unlock: {n} m', nextGoal: 'Next: {x}',
-    trails: 'Trails', trailOf: '{x} trail', hTip: 'Tap a locked item to see how to get it',
+    trails: 'Trails', trailOf: '{x} trail', hTip: 'Each fold flies differently and each trail gives a boost. Tap to see which.',
     rq_dist: 'Reach {n} m (your best: {a} m)',
     rq_stars: 'Collect {n} stars in total ({a}/{n})', rq_nears: 'Get {n} close calls in total ({a}/{n})',
     rq_days: 'Play the daily challenge on {n} different days ({a}/{n})', rq_gold: 'Collect {n} gold stars in total ({a}/{n})',
     rq_combo: 'Reach a x{n} combo in one flight (best: x{a})', rq_acro: 'Fly between two houses, under the bridge and through the blades ({a}/{n})',
     sh_stars: '★ {a}/{n}', sh_nears: 'Close {a}/{n}', sh_days: 'Daily {a}/{n}', sh_gold: 'Gold {a}/{n}', sh_combo: 'Combo x{n}', sh_acro: 'Stunts {a}/{n}',
     tr0: 'White', tr1: 'Golden', tr2: 'Fire', tr3: 'Ice', tr4: 'Sparkle', tr5: 'Rainbow', tr6: 'Acrobat',
+    fd0: 'Dart: balanced', fd1: 'Glider: glides further, turns a bit slower', fd2: 'Needle: faster, and wind moves it less',
+    fd3: 'Delta: turns much better and gets more from thermals', fd4: 'Hawk: better glide, speed and turning', fd5: 'Kite: best glide and more lift, but wind pushes it around',
+    td0: 'White: no extra help', td1: 'Golden: magnet, you grab stars from further away', td2: 'Fire: close calls push twice as hard',
+    td3: 'Ice: combo lasts 8 s instead of 5', td4: 'Sparkle: gold stars push 50% harder', td5: 'Rainbow: all points x1.5', td6: 'Acrobat: stunts give double',
+    tipSlow: 'Inside a thermal, pull the nose up: the slower you cross it, the higher it lifts you.',
     c_ground: 'Landed', c_water: 'Splash!', c_tree: 'Hit a tree', c_house: 'Hit a house', c_mill: 'Hit the windmill', c_bridge: 'Hit the bridge',
     tipStall: 'Nose down to gain speed before you climb.',
     tipThermal: 'Swirling leaves lift you up. Look for them.',
@@ -346,7 +383,7 @@ var STR = {
     tipNear: 'Skimming trees and houses gives points and speed.',
     tipPower: 'Release with the bar at the very top for a faster throw.',
     rotate: 'Rotate your phone', rotate2: 'Best played in landscape · tap to keep going',
-    sk0: 'Red', sk1: 'Sky blue', sk2: 'Lemon', sk3: 'Mint', sk4: 'Pink', sk5: 'Gold', sk6: 'Violet', sk7: 'Turquoise', sk8: 'Paper', sk9: 'Rainbow',
+    sk0: 'Red', sk1: 'Sky blue', sk2: 'Lemon', sk3: 'Mint', sk4: 'Pink', sk5: 'Gold', sk6: 'Violet', sk7: 'Turquoise', sk8: 'Paper', sk9: 'Night', sk10: 'Rainbow',
     fo0: 'Dart', fo1: 'Glider', fo2: 'Needle', fo3: 'Delta', fo4: 'Hawk', fo5: 'Kite',
     recSign: 'RECORD', combox: 'COMBO'
   }
@@ -360,13 +397,16 @@ function T(k, vars) {
 
 /* ---------------- guardado en el navegador ---------------- */
 var SKEY = 'paperdart.v1';
-var S = { v: 1, lang: null, mute: false, best: 0, bestPts: 0, maxDist: 0, skin: 0, fold: 0, ghost: null, daily: { date: '', best: 0, ghost: null }, flights: 0, tip: 0, trail: 0, st: { stars: 0, gold: 0, nears: 0, combo: 0, days: 0, lastDay: '', acro: 0 } };
+var S = { v: 1, lang: null, mute: false, best: 0, bestPts: 0, maxDist: 0, skin: 0, fold: 0, ghost: null, daily: { date: '', best: 0, ghost: null }, flights: 0, tip: 0, trail: 0, w2: { best: 0, ghost: null }, ms: [], md: 0, st: { stars: 0, gold: 0, nears: 0, combo: 0, days: 0, lastDay: '', acro: 0 } };
 (function loadSave() {
   try {
     var raw = window.localStorage.getItem(SKEY);
     if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') { for (var k in S) if (o[k] !== undefined && o[k] !== null) S[k] = o[k]; } }
   } catch (e) { }
   if (!S.daily || typeof S.daily !== 'object') S.daily = { date: '', best: 0, ghost: null };
+  if (!S.w2 || typeof S.w2 !== 'object') S.w2 = { best: 0, ghost: null };
+  if (!Array.isArray(S.ms)) S.ms = [];
+  S.md = Math.max(0, Math.floor(+S.md || 0));
   if (!S.st || typeof S.st !== 'object') S.st = {};
   var num = ['stars', 'gold', 'nears', 'combo', 'days', 'acro'];
   for (var i = 0; i < num.length; i++) S.st[num[i]] = Math.max(0, Math.floor(+S.st[num[i]] || 0));
@@ -381,25 +421,26 @@ lang = S.lang || ((navigator.language || navigator.userLanguage || 'en').toLower
 var SKINS = [
   { hex: 0xff4a36, need: 0 }, { hex: 0x2f9bff, need: 50 }, { hex: 0xffd92e, need: 150 },
   { hex: 0x3fd69a, need: 200 }, { hex: 0xff6fb5, need: 300 }, { hex: 0xffb300, need: 500 },
-  { hex: 0x9b5cff, need: 600 }, { hex: 0x12c9c2, need: 800 }, { hex: 0xfbf7ee, need: 1000 }, { hex: 0xff4fd8, need: 1200, rainbow: true }
+  { hex: 0x9b5cff, need: 600 }, { hex: 0x12c9c2, need: 800 }, { hex: 0xfbf7ee, need: 1000 }, { hex: 0x2b3a67, need: 1200 }, { hex: 0xff4fd8, need: 1500, rainbow: true }
 ];
 var FOLDS = [
-  { need: 0, len: 1.9, span: 1.5, keel: 0.30, dih: 0.10, tip: 0 },
-  { need: 100, len: 1.65, span: 2.05, keel: 0.24, dih: 0.16, tip: 0 },
-  { need: 250, len: 2.25, span: 1.15, keel: 0.34, dih: 0.06, tip: 0 },
-  { need: 400, len: 1.8, span: 1.75, keel: 0.28, dih: 0.04, tip: 0.26 },
-  { need: 700, len: 2.05, span: 1.95, keel: 0.27, dih: 0.13, tip: 0, cut: 0.38 },
-  { need: 900, len: 1.5, span: 2.35, keel: 0.22, dih: 0.2, tip: 0.16, cut: 0.16 }
+  /* g = caída (menos es mejor planeo), dr = resistencia, tn = giro, th = térmicas, wd = viento lateral */
+  { need: 0, len: 1.9, span: 1.5, keel: 0.30, dih: 0.10, tip: 0, g: 1, dr: 1, tn: 1, th: 1, wd: 1 },
+  { need: 100, len: 1.65, span: 2.05, keel: 0.24, dih: 0.16, tip: 0, g: 0.88, dr: 1, tn: 0.9, th: 1, wd: 1 },
+  { need: 250, len: 2.25, span: 1.15, keel: 0.34, dih: 0.06, tip: 0, g: 1, dr: 0.8, tn: 1, th: 1, wd: 0.8 },
+  { need: 400, len: 1.8, span: 1.75, keel: 0.28, dih: 0.04, tip: 0.26, g: 0.96, dr: 1, tn: 1.28, th: 1.12, wd: 1 },
+  { need: 700, len: 2.05, span: 1.95, keel: 0.27, dih: 0.13, tip: 0, cut: 0.38, g: 0.9, dr: 0.9, tn: 1.12, th: 1.05, wd: 0.9 },
+  { need: 900, len: 1.5, span: 2.35, keel: 0.22, dih: 0.2, tip: 0.16, cut: 0.16, g: 0.8, dr: 1, tn: 0.88, th: 1.2, wd: 1.3 }
 ];
 /* estelas: se ganan con logros, no con metros */
 var TRAILS = [
   { hex: 0xffffff },
-  { stat: 'stars', n: 100, hex: 0xffd23a },
-  { stat: 'nears', n: 25, hex: 0xff6a2a },
-  { stat: 'days', n: 3, hex: 0x8fe9ff },
-  { stat: 'gold', n: 20, hex: 0xfff0a0, spark: true },
-  { stat: 'combo', n: 10, hex: 0xff4fd8, rainbow: true },
-  { stat: 'acro', n: 3, hex: 0xc48bff }
+  { stat: 'stars', n: 100, hex: 0xffd23a, perk: 'magnet' },
+  { stat: 'nears', n: 25, hex: 0xff6a2a, perk: 'near' },
+  { stat: 'days', n: 3, hex: 0x8fe9ff, perk: 'combo' },
+  { stat: 'gold', n: 20, hex: 0xfff0a0, spark: true, perk: 'gold' },
+  { stat: 'combo', n: 10, hex: 0xff4fd8, rainbow: true, perk: 'pts' },
+  { stat: 'acro', n: 3, hex: 0xc48bff, perk: 'acro' }
 ];
 function trailProg(i) {
   var t = TRAILS[i]; if (!t.stat) return 0;
@@ -496,8 +537,8 @@ var PLANE_R = 0.42;                 // radio de choque del avión
 var NEAR = 1.75;                    // distancia de casi-choque
 var HILL_H = 15;
 
-function World(seed, fixed) {
-  this.seed = seed; this.fixed = !!fixed;
+function World(seed, fixed, theme) {
+  this.seed = seed; this.fixed = !!fixed; this.theme = theme || 'valley'; this.canyon = theme === 'canyon';
   var r = mulberry32(hashInt(seed, 11, 3));
   this.p1 = r() * TAU; this.p2 = r() * TAU; this.p3 = r() * TAU;
   this.noise = makeNoise(seed);
@@ -509,7 +550,7 @@ World.prototype.center = function (d) {
   return f * (13 * Math.sin(d / 105 + this.p1) + 6 * Math.sin(d / 47 + this.p2));
 };
 World.prototype.riverX = function (d) {
-  return this.center(d) + 15 * Math.sin(d / 83 + this.p3) * smooth(40, 150, d);
+  return this.center(d) + (this.canyon ? 6 : 15) * Math.sin(d / 83 + this.p3) * smooth(40, 150, d);
 };
 World.prototype.type = function (k) {
   if (k < 0) return 'back';
@@ -544,13 +585,19 @@ World.prototype.layout = function (k) {
     dd = d0 + 58; c = this.center(dd);
     L.bumps.push({ x: c - 21, d: dd, r: 15, h: 12 }, { x: c + 21, d: dd, r: 15, h: 12 });
   }
-  if (L.type === 'lake') { dd = d0 + 52; L.lakes.push({ x: this.riverX(dd), d: dd, rx: 27, rd: 33 }); }
+  if (L.type === 'lake') { dd = d0 + 52; L.lakes.push(this.canyon ? { x: this.riverX(dd), d: dd, rx: 14, rd: 26 } : { x: this.riverX(dd), d: dd, rx: 27, rd: 33 }); }
   return L;
 };
 World.prototype.height = function (x, d) {
   var c = this.center(d), u = x - c, a = Math.abs(u), n = this.noise, i, j, L, b, q, k;
   var h = 1.6 + 1.8 * n(x / 37 + 50, d / 37) + 0.7 * n(x / 11, d / 11 + 90);
-  if (a > 18) {
+  if (this.canyon) {                               // cañón: suelo estrecho y paredes en terrazas
+    if (a > 13) {
+      q = a - 13; var wc = 0.04 * q * q * (0.8 + 0.4 * n(x / 60 + 7, d / 60 + 3));
+      if (wc > 46) wc = 46 + (wc - 46) * 0.12;
+      var ts = wc / 7, tf = Math.floor(ts); h += (tf + smooth(0.55, 1, ts - tf)) * 7;
+    }
+  } else if (a > 18) {
     q = a - 18; var w = 0.012 * q * q * (0.75 + 0.5 * n(x / 70 + 7, d / 70 + 3));
     if (w > 55) w = 55 + (w - 55) * 0.3;
     h += w;
@@ -569,7 +616,7 @@ World.prototype.height = function (x, d) {
     }
   }
   var kr = smooth(45, 95, d);
-  if (kr > 0) { var ru = x - this.riverX(d); k = Math.exp(-(ru * ru) / 30) * kr; h = h * (1 - k) - 1.3 * k; }
+  if (kr > 0) { var ru = x - this.riverX(d); k = Math.exp(-(ru * ru) / 30) * kr; h = h * (1 - k) + (this.canyon ? 0.45 : -1.3) * k; }
   for (i = ki - 1; i <= ki + 1; i++) {
     L = this.layout(i);
     for (j = 0; j < L.lakes.length; j++) {
@@ -597,9 +644,9 @@ World.prototype.chunk = function (k) {
     var y = W.height(x, d), tries = 0;
     while (y < 0.3 && tries++ < 3) { x += (x - W.riverX(d) >= 0 ? 1 : -1) * 2.2; y = W.height(x, d); }
     if (y < 0.3) return null;
-    if (kind === undefined || kind === null) kind = r() < 0.62 ? 0 : 1;
+    if (kind === undefined || kind === null) kind = r() < (W.canyon ? 0.3 : 0.62) ? 0 : 1;
     sc = sc || (0.85 + r() * 0.35);
-    var o = kind === 0 ? { t: 'tree', kind: 0, x: x, d: d, y: y, H: 8.6 * sc, R: 2.05 * sc } : { t: 'tree', kind: 1, x: x, d: d, y: y, H: 6.4 * sc, R: 2.35 * sc };
+    var o = W.canyon ? (kind === 0 ? { t: 'tree', kind: 2, x: x, d: d, y: y, H: 9.6 * sc, R: 1.6 * sc } : { t: 'tree', kind: 3, x: x, d: d, y: y, H: 5.6 * sc, R: 0.85 }) : kind === 0 ? { t: 'tree', kind: 0, x: x, d: d, y: y, H: 8.6 * sc, R: 2.05 * sc } : { t: 'tree', kind: 1, x: x, d: d, y: y, H: 6.4 * sc, R: 2.35 * sc };
     o.tint = r(); o.min = 99; o.done = false; o.reach = o.R + 0.4;
     C.obs.push(o); C.trees.push(o); return o;
   }
@@ -609,12 +656,17 @@ World.prototype.chunk = function (k) {
   }
   function house(x, d, w, dp, wallH, roofH) {
     x = dry(x, d);
+    if (W.canyon) { wallH += 0.5; roofH = 0.7; }
     var y = Math.min(W.height(x - w * 0.4, d), W.height(x + w * 0.4, d), W.height(x, d));
     var o = { t: 'house', x: x, d: d, y: y, w: w, dp: dp, wallH: wallH, roofH: roofH, c1: Math.floor(r() * 5), c2: Math.floor(r() * 4), min: 99, done: false, reach: dp / 2 + 0.4 };
     C.obs.push(o); C.houses.push(o); return o;
   }
   function star(x, d, above, gold) { var s = { x: x, d: d, y: W.ground(x, d) + above, gold: !!gold, got: false }; C.stars.push(s); return s; }
-  function thermal(x, d) { var th = { x: x, d: d, r: 10.5, str: Math.max(5.6, 7.6 - 0.18 * k), base: W.ground(x, d), inside: false, k: k }; C.thermals.push(th); return th; }
+  /* térmica de salida: una por tramo, siempre. "mini" = térmica extra, más pequeña, antes de un obstáculo */
+  function thermal(x, d, mini) {
+    var th = { x: x, d: d, r: mini ? 8 : Math.max(9.2, 10.5 - 0.1 * k), str: (mini ? 0.8 : 1) * Math.max(5.9, 7.6 - 0.14 * k), base: W.ground(x, d), inside: false, k: k, mini: !!mini };
+    C.thermals.push(th); return th;
+  }
   function clearOf(x, d, m) {
     var i, s;
     for (i = 0; i < C.stars.length; i++) { s = C.stars[i]; if (Math.abs(s.x - x) < m && Math.abs(s.d - d) < m) return false; }
@@ -655,7 +707,7 @@ World.prototype.chunk = function (k) {
     u = side * (Math.abs(ro) < 5 ? 15 : 10.5);
     var hA = house(c + u - 6, d0 + dd, 6, 7, 4.2, 2.6), hB = house(c + u + 6, d0 + dd, 6, 7, 4.2, 2.6);
     hB.x = hA.x + 12; var gx = hA.x + 6;
-    C.gates.push({ x: gx, d: d0 + dd, half: 3, top: Math.max(hA.y, hB.y) + 6.8, a: hA, b: hB, crossed: false });
+    C.gates.push({ x: gx, d: d0 + dd, half: 3, top: Math.max(hA.y, hB.y) + hA.wallH + hA.roofH, a: hA, b: hB, crossed: false });
     star(gx, d0 + dd, 3.1, true);
     var hs = [6.5, 9.5, 10.6, 9.5, 6.5];
     for (i = 0; i < 5; i++) star(gx, d0 + 28 + i * 11, hs[i], false);
@@ -670,8 +722,8 @@ World.prototype.chunk = function (k) {
     var lk = L.lakes[0], ys = [3.6, 2.7, 2.2, 3.1, 4.8];
     for (i = 0; i < 5; i++) { dd = 28 + i * 12; C.stars.push({ x: lk.x + Math.sin(i * 1.3) * 3, d: d0 + dd, y: ys[i], gold: false, got: false }); }
     C.stars.push({ x: lk.x + side * 10, d: lk.d, y: 1.25, gold: true, got: false });
-    for (i = 0; i < 11; i++) { var an = i / 11 * TAU + 0.3; tree(lk.x + Math.cos(an) * (lk.rx + 5 + r() * 5), lk.d + Math.sin(an) * (lk.rd + 5 + r() * 5)); }
-    C.boats.push({ x: lk.x - side * 9, d: lk.d + 6, rot: r() * TAU });
+    for (i = 0; i < 11; i++) { var an = i / 11 * TAU + 0.3; if (W.canyon && Math.abs(Math.cos(an)) < 0.5) continue; tree(lk.x + Math.cos(an) * (lk.rx + 5 + r() * 5), lk.d + Math.sin(an) * (lk.rd + 5 + r() * 5)); }
+    if (!W.canyon) C.boats.push({ x: lk.x - side * 9, d: lk.d + 6, rot: r() * TAU });
     house(lk.x + side * (lk.rx + 9), lk.d - 8, 5.4, 6, 3.8, 2.4);
     thermal(W.riverX(d0 + 90) + side * 6, d0 + 90);
   }
@@ -686,7 +738,8 @@ World.prototype.chunk = function (k) {
     var by = [9, 10.6, 11, 10.6];
     for (i = 0; i < 4; i++) C.stars.push({ x: x + side * 2, d: d0 + 31 + i * 12, y: by[i], gold: false, got: false });
     tree(x - 29, o.d + 2, 0); tree(x + 29, o.d - 2, 1); tree(x + 32, o.d + 6, 0);
-    thermal(W.riverX(d0 + 13) + side * 4, d0 + 13);
+    thermal(W.riverX(d0 + 30) + side * 4, d0 + 30, true);
+    thermal(W.riverX(d0 + 89) - side * 6, d0 + 89);
   }
 
   if (type === 'mill') {
@@ -710,7 +763,8 @@ World.prototype.chunk = function (k) {
     star(c, d0 + dd, 2.7, true);
     var ry = [5.5, 7.5, 8.2, 6.5];
     for (i = 0; i < 4; i++) star(cx(30 + i * 14), d0 + 30 + i * 14, ry[i], false);
-    thermal(cx(18) + side * 6, d0 + 18);
+    thermal(cx(30) + side * 6, d0 + 30, true);
+    thermal(cx(90) - side * 5, d0 + 90);
   }
 
   if (type === 'forest') {
@@ -727,7 +781,7 @@ World.prototype.chunk = function (k) {
 
   if (k >= 1) {
     /* dificultad: los tramos lejanos pierden térmicas y ganan árboles sueltos */
-    if (k > 3 && r() > Math.max(0.4, 1 - (k - 3) * 0.08)) C.thermals.length = 0;
+    if (k > 3 && r() > Math.max(0.4, 1 - (k - 3) * 0.08)) C.thermals = C.thermals.filter(function (t) { return !t.mini; });
     var extra = Math.floor(tdiff * 5 * r() + (k > 2 ? 1 : 0));
     for (i = 0; i < extra; i++) { dd = 6 + r() * 88; x = cx(dd) + (r() - 0.5) * 30; if (clearOf(x, d0 + dd, 6.5)) tree(x, d0 + dd); }
     for (i = 0; i < 16; i++) { dd = r() * 100; u = (r() < 0.5 ? -1 : 1) * (19 + r() * 36); x = cx(dd) + u; if (clearOf(x, d0 + dd, 6)) tree(x, d0 + dd); }
@@ -756,6 +810,12 @@ function distTo(o, x, y, d) {
   if (o.t === 'tree') {
     hz = Math.sqrt(dx * dx + dz * dz);
     var trunk = hz - 0.32, top = o.y + o.H;
+    if (o.kind === 2) {                            // aguja de roca
+      if (y >= top) return Math.sqrt(hz * hz + (y - top) * (y - top));
+      var f = (y - o.y) / o.H; if (f < 0) f = 0;
+      return hz - (f < 0.8 ? o.R * (1 - 0.5 * f) : o.R * 0.6 * (1 - (f - 0.8) / 0.2));
+    }
+    if (o.kind === 3) return y >= top ? Math.sqrt(hz * hz + (y - top) * (y - top)) : hz - o.R;   // cactus
     if (o.kind === 0) {
       var cb = o.y + o.H * 0.22;
       if (y >= top) return Math.sqrt(hz * hz + (y - top) * (y - top));
@@ -871,9 +931,10 @@ function initGfx(canvas) {
   gr.addColorStop(0, '#3d97e3'); gr.addColorStop(0.3, '#7cc0f0'); gr.addColorStop(0.52, '#d3ecf7'); gr.addColorStop(1, '#d3ecf7');
   sg.fillStyle = gr; sg.fillRect(0, 0, 4, 256);
   var st = new THREE.CanvasTexture(sky); st.colorSpace = THREE.SRGBColorSpace; scene.background = st;
+  MAT.sky = { cv: sky, g: sg, tex: st };
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc487, 2.1));
-  var sun = new THREE.DirectionalLight(0xfff1d0, 2.3); sun.position.set(-0.55, 1, 0.45); scene.add(sun);
+  MAT.hemi = new THREE.HemisphereLight(0xffffff, 0x9fc487, 2.1); scene.add(MAT.hemi);
+  var sun = new THREE.DirectionalLight(0xfff1d0, 2.3); sun.position.set(-0.55, 1, 0.45); scene.add(sun); MAT.sun = sun;
 
   var hex = {
     grassA: 0x86cc66, grassB: 0x66b85c, meadow: 0xc9d96a, sand: 0xe6d79a, bed: 0x6fa8b0, rock: 0xa7a59c, snow: 0xf4f7fa,
@@ -881,8 +942,12 @@ function initGfx(canvas) {
     chim: 0x8f8377, door: 0x6a4630, win: 0xbfe6ff, stone: 0xb9b3a6, stoneD: 0x9a9488, white: 0xf6f3ea, cap: 0xd9482f, wood: 0x9b6a3f, sail: 0xfdfaf0, boat: 0xd9573d
   };
   for (var k in hex) COL[k] = new THREE.Color(hex[k]);
-  COL.walls = [0xfbf3df, 0xf6e2b8, 0xffe9e0, 0xe8f1f5, 0xf3d6a6].map(function (h) { return new THREE.Color(h); });
-  COL.roofs = [0xd9482f, 0xc2603a, 0x5b7f9e, 0x8c4a3a].map(function (h) { return new THREE.Color(h); });
+  COL.walls = [0, 0, 0, 0, 0].map(function () { return new THREE.Color(); });
+  COL.roofs = [0, 0, 0, 0].map(function () { return new THREE.Color(); });
+  COL.strata = [0xc86f3e, 0xb65a36, 0xd88a50, 0xbf6540].map(function (h) { return new THREE.Color(h); });
+  COL.dune = new THREE.Color(0xeccf92); COL.dune2 = new THREE.Color(0xe0b877); COL.scrub = new THREE.Color(0x9fa85c); COL.wash = new THREE.Color(0xf3e2b4);
+  COL.spire = new THREE.Color(0xc4683b); COL.spire2 = new THREE.Color(0xd98950); COL.cactus = new THREE.Color(0x4c9a58); COL.mesa = new THREE.Color(0xd07c48);
+  applyTheme(false);
 
   TPL.box = tplFrom(new THREE.BoxGeometry(1, 1, 1));
   TPL.cone = tplFrom(new THREE.ConeGeometry(1, 1, 7));
@@ -899,8 +964,35 @@ function initGfx(canvas) {
 }
 
 /* ---------------- terreno ---------------- */
+/* paleta del mundo: valle verde o cañón del desierto */
+var THEME = {
+  valley: { sky: ['#3d97e3', '#7cc0f0', '#d3ecf7'], fog: 0xd3ecf7, hemiSky: 0xffffff, hemiGround: 0x9fc487, sun: 0xfff1d0, water: 0x55b8ee, stone: 0xb9b3a6, stoneD: 0x9a9488, mill: 0xf6f3ea, cap: 0xd9482f,
+    walls: [0xfbf3df, 0xf6e2b8, 0xffe9e0, 0xe8f1f5, 0xf3d6a6], roofs: [0xd9482f, 0xc2603a, 0x5b7f9e, 0x8c4a3a], leaves: [0xf2a03a, 0xe6c23c, 0x8ccf58, 0xd96a34, 0xfff1c0] },
+  canyon: { sky: ['#3f8fd6', '#9cc7e6', '#fbe3bd'], fog: 0xfbe3bd, hemiSky: 0xfff4e2, hemiGround: 0xd89a62, sun: 0xffe2b0, water: 0x35b7b0, stone: 0xc97a48, stoneD: 0xa85c36, mill: 0xe9d3a6, cap: 0x8a4a2c,
+    walls: [0xe9c48f, 0xdcae78, 0xf0d2a2, 0xd9a06a, 0xe6bb84], roofs: [0xb5683c, 0xa5552f, 0xc27a48, 0x94502e], leaves: [0xf0d9a8, 0xe2bd82, 0xfff1d6, 0xd9a465, 0xf7e6c0] }
+};
+function applyTheme(canyon) {
+  var t = canyon ? THEME.canyon : THEME.valley, i, s = MAT.sky;
+  var gr = s.g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, t.sky[0]); gr.addColorStop(0.3, t.sky[1]); gr.addColorStop(0.52, t.sky[2]); gr.addColorStop(1, t.sky[2]);
+  s.g.fillStyle = gr; s.g.fillRect(0, 0, 4, 256); s.tex.needsUpdate = true;
+  scene.fog.color.setHex(t.fog); MAT.hemi.color.setHex(t.hemiSky); MAT.hemi.groundColor.setHex(t.hemiGround); MAT.sun.color.setHex(t.sun);
+  if (MAT.water) MAT.water.color.setHex(t.water);
+  COL.stone.setHex(t.stone); COL.stoneD.setHex(t.stoneD); COL.white.setHex(t.mill); COL.cap.setHex(t.cap);
+  for (i = 0; i < 5; i++) COL.walls[i].setHex(t.walls[i]);
+  for (i = 0; i < 4; i++) COL.roofs[i].setHex(t.roofs[i]);
+  MAT.theme = t;
+}
 function terrainColor(W, x, d, y, ny, out) {
   var n = W.noise(x / 19 + 31, d / 19 + 17), n2 = W.noise(x / 6 + 3, d / 6 + 8);
+  if (W.canyon) {
+    if (y < 0.25) { out.copy(COL.wash); if (y < -0.3) out.lerp(COL.bed, 0.7); }
+    else if (y < 7 && ny > 0.8) { out.copy(COL.dune).lerp(COL.dune2, n); if (n2 > 0.74) out.lerp(COL.scrub, (n2 - 0.74) * 2.6); if (y < 0.9) out.lerp(COL.wash, (0.9 - y) / 0.65); }
+    else if (ny > 0.9) out.copy(COL.mesa).lerp(COL.dune2, n * 0.35);
+    else out.copy(COL.strata[(Math.floor((y + n * 1.5) / 3.2) % 4 + 4) % 4]);
+    out.multiplyScalar(0.82 + 0.18 * ny + (n2 - 0.5) * 0.08);
+    return;
+  }
   if (y < 0.3) { out.copy(COL.sand); if (y < -0.4) out.lerp(COL.bed, 0.65); }
   else {
     out.copy(COL.grassA).lerp(COL.grassB, n);
@@ -945,6 +1037,22 @@ function buildTerrain(W, k) {
 /* ---------------- árboles, casas, molino, puente ---------------- */
 function addTree(gb, o) {
   var z = -o.d;
+  if (o.kind === 2) {                              // aguja de roca
+    var c2 = o.tint < 0.5 ? COL.spire : COL.spire2;
+    gb.add(TPL.cylT, o.x, o.y + o.H * 0.4 - 0.5, z, o.R, o.H * 0.8 + 1, o.R, o.tint * 4, c2, 0.1);
+    gb.add(TPL.cone, o.x, o.y + o.H * 0.9, z, o.R * 0.6, o.H * 0.2, o.R * 0.6, o.tint * 2, o.tint < 0.5 ? COL.spire2 : COL.spire, 0.1);
+    return;
+  }
+  if (o.kind === 3) {                              // cactus
+    var a = o.tint * 6.28, ax = Math.cos(a) * 0.62, az = Math.sin(a) * 0.62;
+    gb.add(TPL.cyl, o.x, o.y + o.H * 0.5 - 0.2, z, 0.42, o.H + 0.4, 0.42, 0, COL.cactus, 0.08);
+    gb.add(TPL.ico, o.x, o.y + o.H, z, 0.42, 0.35, 0.42, 0, COL.cactus, 0.08);
+    gb.add(TPL.box, o.x + ax * 0.6, o.y + o.H * 0.45, z + az * 0.6, 0.75, 0.34, 0.34, -a, COL.cactus, 0.06);
+    gb.add(TPL.cyl, o.x + ax, o.y + o.H * 0.6, z + az, 0.2, o.H * 0.32, 0.2, 0, COL.cactus, 0.08);
+    gb.add(TPL.box, o.x - ax * 0.6, o.y + o.H * 0.6, z - az * 0.6, 0.75, 0.3, 0.3, -a, COL.cactus, 0.06);
+    gb.add(TPL.cyl, o.x - ax, o.y + o.H * 0.72, z - az, 0.18, o.H * 0.24, 0.18, 0, COL.cactus, 0.08);
+    return;
+  }
   if (o.kind === 0) {
     gb.add(TPL.cyl, o.x, o.y + o.H * 0.12, z, 0.3, o.H * 0.3, 0.3, 0, COL.trunk, 0.08);
     gb.add(TPL.cone, o.x, o.y + o.H * 0.495, z, o.R, o.H * 0.55, o.R, o.tint * 3, o.tint < 0.5 ? COL.pineA : COL.pineB, 0.1);
@@ -959,8 +1067,13 @@ function addTree(gb, o) {
 function addHouse(gb, o) {
   var z = -o.d, wc = COL.walls[o.c1 % COL.walls.length], rc = COL.roofs[o.c2 % COL.roofs.length], f = z + o.dp / 2 + 0.05;
   gb.add(TPL.box, o.x, o.y + (o.wallH - 2) / 2, z, o.w, o.wallH + 2, o.dp, 0, wc, 0.03);
-  gb.add(TPL.prism, o.x, o.y + o.wallH, z, o.w + 0.9, o.roofH, o.dp + 0.9, 0, rc, 0.05, wc, 2);
-  gb.add(TPL.box, o.x + o.w * 0.24, o.y + o.wallH + o.roofH * 0.5 + 0.5, z - o.dp * 0.15, 0.7, 1.6, 0.7, 0, COL.chim, 0);
+  if (o.roofH < 1) {                               // casa de adobe: azotea plana
+    gb.add(TPL.box, o.x, o.y + o.wallH + o.roofH * 0.5, z, o.w + 0.5, o.roofH, o.dp + 0.5, 0, rc, 0.04);
+    gb.add(TPL.box, o.x - o.w * 0.2, o.y + o.wallH - 0.5, f + 0.25, 0.22, 0.22, 0.8, 0, COL.wood, 0); gb.add(TPL.box, o.x + o.w * 0.2, o.y + o.wallH - 0.5, f + 0.25, 0.22, 0.22, 0.8, 0, COL.wood, 0);
+  } else {
+    gb.add(TPL.prism, o.x, o.y + o.wallH, z, o.w + 0.9, o.roofH, o.dp + 0.9, 0, rc, 0.05, wc, 2);
+    gb.add(TPL.box, o.x + o.w * 0.24, o.y + o.wallH + o.roofH * 0.5 + 0.5, z - o.dp * 0.15, 0.7, 1.6, 0.7, 0, COL.chim, 0);
+  }
   gb.add(TPL.box, o.x, o.y + 1.0, f, 1.1, 2.0, 0.1, 0, COL.door, 0);
   gb.add(TPL.box, o.x - o.w * 0.3, o.y + 2.5, f, 1.0, 1.0, 0.1, 0, COL.win, 0);
   gb.add(TPL.box, o.x + o.w * 0.3, o.y + 2.5, f, 1.0, 1.0, 0.1, 0, COL.win, 0);
@@ -1102,7 +1215,7 @@ var GRAV = 9.0, DRAG = 0.0088, TRIM = -0.09, SINK0 = 1.0, VSTALL = 5.4;
 var MILES = [50, 100, 200, 400, 600, 800, 1000, 1500, 2000, 3000];
 var COARSE = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
 
-var G = { state: 'boot', mode: 'free', t: 0, W: null, crashT: 0, power: 0, charging: false, chargeT: 0, chargeKey: null, flightT: 0, views: new Map(), hangar: false, lastInput: COARSE ? 'touch' : 'keys', fovKick: 0, shake: 0, dpr: 1, slowT: 0, hintT: 0, wind: 0 };
+var G = { state: 'boot', mode: 'free', world: 'valley', canyon: false, t: 0, W: null, crashT: 0, power: 0, charging: false, chargeT: 0, chargeKey: null, flightT: 0, views: new Map(), hangar: false, lastInput: COARSE ? 'touch' : 'keys', fovKick: 0, shake: 0, dpr: 1, slowT: 0, hintT: 0, wind: 0 };
 var P = { x: 0, y: 0, d: 0, v: 0, pitch: 0, yaw: 0, bank: 0, roll: 0, stall: 0, lift: 0, wind: 0 };
 var R = { stars: 0, gold: 0, combo: 0, comboT: 0, bestCombo: 0, pts: 0, nears: 0, thermals: 0, mile: 0, newRec: false, lastHouse: -9, stallT: 0, dist: 0, cause: '', acro: 0 };
 var inp = { x: 0, y: 0, px: 0, py: 0, ptr: false, id: -1, ox: 0, oy: 0 };
@@ -1112,15 +1225,82 @@ var cam = { x: 0, y: 30, d: -8, lx: 0, ly: 20, ld: 20, fov: 62, snap: true };
 var gfx = {};
 var dummy, tmpColor;
 function $(id) { return document.getElementById(id); }
-function bestOf() { return G.mode === 'daily' ? (S.daily.best || 0) : (S.best || 0); }
-function ghostOf() { return G.mode === 'daily' ? S.daily.ghost : S.ghost; }
+function bestOf() { return G.mode === 'daily' ? (S.daily.best || 0) : G.world === 'canyon' ? (S.w2.best || 0) : (S.best || 0); }
+function ghostOf() { return G.mode === 'daily' ? S.daily.ghost : G.world === 'canyon' ? S.w2.ghost : S.ghost; }
+/* ---------------- mundos ---------------- */
+var CANYON_SEED = 23, CANYON_NEED = 300;
+function canyonOpen() { return (S.maxDist || 0) >= CANYON_NEED; }
+function themeFx() {
+  var lc = MAT.theme.leaves, i;
+  for (i = 0; i < 200; i++) gfx.leaves.setColorAt(i, tmpColor.setHex(lc[i % lc.length]));
+  if (gfx.leaves.instanceColor) gfx.leaves.instanceColor.needsUpdate = true;
+}
+
+/* ---------------- misiones: tres activas, se renuevan al cumplirlas ---------------- */
+var MISSIONS = {
+  dist: { n: function (L) { return 100 + 50 * Math.min(L, 16); }, v: function () { return R.dist; }, cap: 1 },
+  stars: { n: function (L) { return 4 + Math.min(L, 16); }, v: function () { return R.stars; } },
+  gold: { n: function (L) { return 1 + Math.min(4, Math.floor(L / 3)); }, v: function () { return R.gold; } },
+  near: { n: function (L) { return 1 + Math.min(7, Math.floor(L / 2)); }, v: function () { return R.nears; } },
+  combo: { n: function (L) { return 3 + Math.min(L, 12); }, v: function () { return R.bestCombo; } },
+  therm: { n: function (L) { return 2 + Math.min(8, Math.floor(L / 2)); }, v: function () { return R.thermals; } },
+  pts: { n: function (L) { return 200 + 150 * Math.min(L, 30); }, v: function () { return R.pts; } },
+  nostar: { n: function (L) { return 80 + 20 * Math.min(L, 16); }, v: function () { return R.cleanD < 0 ? R.dist : R.cleanD; }, cap: 1 },
+  perfect: { n: function () { return 1; }, v: function () { return R.perfect ? 1 : 0; } },
+  houses: { n: function () { return 1; }, v: function () { return R.acro & 1 ? 1 : 0; }, need: 260 },
+  bridge: { n: function () { return 1; }, v: function () { return R.acro & 2 ? 1 : 0; }, need: 470 },
+  blades: { n: function () { return 1; }, v: function () { return R.acro & 4 ? 1 : 0; }, need: 570 },
+  tstars: { n: function (L) { return 20 + 10 * Math.min(L, 18); }, cum: function () { return R.stars; } },
+  canyon: { n: function (L) { return 100 + 40 * Math.min(L, 15); }, v: function () { return G.canyon ? R.dist : 0; }, need: 300, cap: 1 }
+};
+function pilotLevel() { return 1 + Math.floor((S.md || 0) / 3); }
+function launchBonus() { return Math.min(3, 0.15 * (pilotLevel() - 1)); }
+function missionText(m) { return T('m_' + m.t, { n: m.n }) + (MISSIONS[m.t].cum ? ' (' + Math.min(m.p || 0, m.n) + '/' + m.n + ')' : ''); }
+function ensureMissions() {
+  var L = pilotLevel(), max = S.maxDist || 0, i, t, pool, def, n;
+  S.ms = S.ms.filter(function (m) { return m && MISSIONS[m.t]; });
+  while (S.ms.length < 3) {
+    pool = [];
+    for (t in MISSIONS) {
+      def = MISSIONS[t];
+      if (def.need && max < def.need) continue;
+      if (t === S.lastMs) continue;
+      for (i = 0; i < S.ms.length && S.ms[i].t !== t; i++);
+      if (i === S.ms.length) pool.push(t);
+    }
+    t = pool[Math.floor(Math.random() * pool.length)]; def = MISSIONS[t]; n = def.n(L);
+    if (def.cap) n = Math.max(t === 'nostar' ? 60 : 100, Math.min(n, Math.floor(Math.max(max, 120) * (t === 'nostar' ? 0.45 : 0.85) / 10) * 10));
+    S.ms.push({ t: t, n: n, p: 0 });
+  }
+}
+function evalMissions() {                       // al acabar el vuelo: devuelve las cumplidas
+  var done = [], keep = [], i, m, def, v;
+  for (i = 0; i < S.ms.length; i++) {
+    m = S.ms[i]; def = MISSIONS[m.t];
+    if (def.cum) { m.p = (m.p || 0) + def.cum(); v = m.p; } else v = def.v();
+    if (v >= m.n) { done.push(T('m_' + m.t, { n: m.n })); S.md = (S.md || 0) + 1; S.lastMs = m.t; } else keep.push(m);
+  }
+  S.ms = keep; ensureMissions();
+  return done;
+}
+function showMissions() {
+  var h = '', i;
+  ensureMissions();
+  $('misH').textContent = T('misTitle', { l: pilotLevel() });
+  for (i = 0; i < S.ms.length; i++) h += '<div>' + missionText(S.ms[i]).replace(/</g, '') + '</div>';
+  $('misL').innerHTML = h;
+}
+
 
 /* ---------------- modo y mundo ---------------- */
-function setMode(mode) {
-  G.mode = mode;
+function setMode(mode, world) {
+  G.mode = mode; if (world) G.world = world;
   var daily = mode === 'daily', tk = String(todayKey());
   if (daily && S.daily.date !== tk) { S.daily = { date: tk, best: 0, ghost: null }; save(); }
-  G.W = new World(daily ? todayKey() : FREE_SEED, !daily);
+  var canyon = daily ? todayKey() % 2 === 1 : G.world === 'canyon';
+  G.canyon = canyon;
+  G.W = new World(daily ? todayKey() : canyon ? CANYON_SEED : FREE_SEED, !daily && !canyon, canyon ? 'canyon' : 'valley');
+  applyTheme(canyon); themeFx();
   G.views.forEach(function (v) { v.dispose(); }); G.views.clear();
   document.body.classList.toggle('daily', daily);
   placeOnHill(); ensureViews(true); rebuildSigns(); updateTexts();
@@ -1160,7 +1340,7 @@ function setState(s) {
   cl.remove('s-title', 's-ready', 's-fly', 's-crash'); cl.add('s-' + s); G.state = s;
 }
 function resetRun() {
-  R.stars = 0; R.gold = 0; R.combo = 0; R.comboT = 0; R.bestCombo = 0; R.pts = 0; R.nears = 0; R.thermals = 0; R.mile = 0; R.newRec = false; R.lastHouse = -9; R.stallT = 0; R.dist = 0; R.cause = ''; R.acro = 0;
+  R.stars = 0; R.gold = 0; R.combo = 0; R.comboT = 0; R.bestCombo = 0; R.pts = 0; R.nears = 0; R.thermals = 0; R.mile = 0; R.newRec = false; R.lastHouse = -9; R.stallT = 0; R.dist = 0; R.cause = ''; R.acro = 0; R.perfect = false; R.cleanD = -1;
 }
 function goReady() {
   G.W.resetRun(); placeOnHill(); resetRun();
@@ -1188,7 +1368,7 @@ function pulse(el) { el.classList.remove('pulse'); void el.offsetWidth; el.class
 function launch(p) {
   var perfect = p >= 0.85;
   placeOnHill(); resetRun(); G.W.resetRun();
-  P.v = 10.5 + 8.5 * p + (perfect ? 1.2 : 0); P.pitch = 0.16;
+  P.v = 10.5 + 8.5 * p + (perfect ? 1.2 : 0) + launchBonus(); P.pitch = 0.16; R.perfect = perfect;
   G.power = p; G.flightT = 0; G.fovKick = 1; G.hintT = S.flights < 3 ? 5 : 0; G.slowT = 0;
   rec = []; recT = 0; ghostData = decodeGhost(ghostOf());
   resetTrail(); setState('fly');
@@ -1223,7 +1403,7 @@ function updateGhost() {
 
 /* ---------------- vuelo ---------------- */
 function simStep(h) {
-  var W = G.W, prevD = P.d, i, j, C, o, s, dx, dy, dz, k;
+  var W = G.W, prevD = P.d, i, j, C, o, s, dx, dy, dz, k, F = FOLDS[S.fold], perk = TRAILS[S.trail].perk;
   G.flightT += h;
   var st = clamp((VSTALL - P.v) / 2.2, 0, 1); P.stall = st;
   if (st > 0.3) R.stallT += h;
@@ -1231,9 +1411,9 @@ function simStep(h) {
   var tp = TRIM + clamp((P.v - 9.5) * 0.024, 0, 0.17) + (inp.y > 0 ? inp.y * 0.52 : inp.y * 0.62) * auth - st * 0.55;
   P.pitch += (tp - P.pitch) * (1 - Math.exp(-h * 4.2));
   P.bank += (inp.x * 0.95 - P.bank) * (1 - Math.exp(-h * 5.5));
-  P.yaw = clamp(P.yaw + 1.3 * P.bank * h, -1.2, 1.2);
+  P.yaw = clamp(P.yaw + 1.3 * F.tn * P.bank * h, -1.2, 1.2);
   var sp = Math.sin(P.pitch), cp = Math.cos(P.pitch);
-  P.v += (-GRAV * sp - DRAG * P.v * P.v - 0.55 * Math.abs(P.bank)) * h;
+  P.v += (-GRAV * sp - DRAG * F.dr * P.v * P.v - 0.55 * Math.abs(P.bank)) * h;
   if (P.v < 2.2) P.v = 2.2;
 
   /* térmicas y rachas */
@@ -1256,8 +1436,9 @@ function simStep(h) {
       }
     }
   }
+  lift *= F.th; wind *= F.wd;
   P.lift = lift; P.wind = wind;
-  var sink = SINK0 + st * st * 5.2;
+  var sink = SINK0 * F.g + st * st * 5.2;
   var top = W.ground(P.x, P.d) + 75; if (P.y > top) sink += (P.y - top) * 0.25;
   P.x += (Math.sin(P.yaw) * cp * P.v + wind * 0.85) * h;
   P.d += Math.cos(P.yaw) * cp * P.v * h;
@@ -1300,41 +1481,46 @@ function simStep(h) {
     for (j = 0; j < C.stars.length; j++) {
       s = C.stars[j];
       if (s.got) continue;
-      dz = P.d - s.d; if (dz < -3 || dz > 3) continue;
+      dz = P.d - s.d; if (dz < -3.6 || dz > 3.6) continue;
       dx = P.x - s.x; dy = P.y - s.y;
-      if (dx * dx + dy * dy + dz * dz < (s.gold ? 3.1 : 5.3)) collect(s);
+      if (dx * dx + dy * dy + dz * dz < (s.gold ? 3.1 : 5.3) * (perk === 'magnet' ? 2.1 : 1)) collect(s);
     }
   }
 
   /* combo, hitos y récord */
   if (R.combo > 0) { R.comboT -= h; if (R.comboT <= 0) R.combo = 0; }
-  if (R.mile < MILES.length && P.d >= MILES[R.mile]) { toast(MILES[R.mile] + ' m', false); Snd.milestone(); R.pts += 20; R.mile++; }
+  if (R.mile < MILES.length && P.d >= MILES[R.mile]) { toast(MILES[R.mile] + ' m', false); Snd.milestone(); addPts(20); R.mile++; }
   var b = bestOf();
   if (!R.newRec && b >= 20 && P.d > b) { R.newRec = true; toast(T('newRec'), true); flash(true); Snd.record(); burst(P.x, P.y, P.d, 16, 0xffe14d, 7, 2); }
   return false;
 }
+function perkIs(p) { return TRAILS[S.trail].perk === p; }
+function comboMax() { return perkIs('combo') ? 8 : 5; }
+function addPts(n) { n = Math.round(n * (perkIs('pts') ? 1.5 : 1)); R.pts += n; return n; }
 function collect(s) {
   s.got = true; R.stars++; if (s.gold) R.gold++;
-  R.combo++; R.comboT = 5; if (R.combo > R.bestCombo) R.bestCombo = R.combo;
-  var pts = (s.gold ? 50 : 10) * R.combo; R.pts += pts;
-  P.v = Math.min(P.v + (s.gold ? 2.2 : 0.3), 24);
+  if (R.cleanD < 0) R.cleanD = Math.max(0, Math.floor(s.d));
+  R.combo++; R.comboT = comboMax(); if (R.combo > R.bestCombo) R.bestCombo = R.combo;
+  var pts = addPts((s.gold ? 50 : 10) * R.combo);
+  P.v = Math.min(P.v + (s.gold ? (perkIs('gold') ? 3.3 : 2.2) : 0.3), 24);
   if (s.gold) { Snd.gold(R.combo); flash(true); toast2('★ +' + pts, true); G.fovKick = Math.max(G.fovKick, 0.5); }
   else { Snd.star(R.combo); if (R.combo > 1) toast2('+' + pts, false); }
   burst(s.x, s.y, s.d + 2, s.gold ? 14 : 7, s.gold ? 0xffc21a : 0xfff7cf, 5, 1.5, P.v * 0.9);
   pulse($('stars'));
 }
 function nearMiss(o) {
-  R.nears++; R.pts += 25;
-  P.v = Math.min(P.v + 0.8, 24);
-  if (R.combo > 0) R.comboT = 5;
+  R.nears++; var pts = addPts(25);
+  P.v = Math.min(P.v + (perkIs('near') ? 1.6 : 0.8), 24);
+  if (R.combo > 0) R.comboT = comboMax();
   flash(false); G.shake = 0.25; G.fovKick = Math.max(G.fovKick, 0.45);
-  toast2(T('near') + ' +25', false); Snd.near();
+  toast2(T('near') + ' +' + pts, false); Snd.near();
 }
 function special(kind, o) {
-  R.nears++; R.pts += 100; P.v = Math.min(P.v + 1.5, 24); if (R.combo > 0) R.comboT = 5;
+  var ac = perkIs('acro'), pts = addPts(ac ? 200 : 100);
+  R.nears++; P.v = Math.min(P.v + (ac ? 3 : 1.5), 24); if (R.combo > 0) R.comboT = comboMax();
   R.acro |= kind === 'houses' ? 1 : kind === 'bridge' ? 2 : 4;
   o.sp = true; flash(true); G.shake = 0.3; G.fovKick = Math.max(G.fovKick, 0.6);
-  toast2(T(kind) + ' +100', true); Snd.special();
+  toast2(T(kind) + ' +' + pts, true); Snd.special();
 }
 function crash(cause) {
   var dist = Math.max(0, Math.floor(P.d)), prev = bestOf(), isNew = dist > prev, water = cause === 'water', i;
@@ -1344,13 +1530,19 @@ function crash(cause) {
   else { Snd.crash(); burst(P.x, P.y, P.d, 16, 0xffffff, 6, 3); burst(P.x, P.y, P.d, 6, SKINS[S.skin].hex, 5, 3); }
   var prevMax = S.maxDist || 0, news = [];
   if (isNew) {
-    if (G.mode === 'daily') { S.daily.best = dist; S.daily.ghost = encodeGhost(rec); } else { S.best = dist; S.ghost = encodeGhost(rec); }
+    if (G.mode === 'daily') { S.daily.best = dist; S.daily.ghost = encodeGhost(rec); }
+    else if (G.world === 'canyon') { S.w2.best = dist; S.w2.ghost = encodeGhost(rec); }
+    else { S.best = dist; S.ghost = encodeGhost(rec); }
   }
   if (dist > prevMax) {
     S.maxDist = dist;
     for (i = 0; i < SKINS.length; i++) if (SKINS[i].need > prevMax && SKINS[i].need <= dist) news.push(T('sk' + i));
     for (i = 0; i < FOLDS.length; i++) if (FOLDS[i].need > prevMax && FOLDS[i].need <= dist) news.push(T('fo' + i));
   }
+  if (prevMax < CANYON_NEED && dist >= CANYON_NEED) news.push(T('newWorld'));
+  var lv0 = pilotLevel(), mdone = evalMissions();
+  if (pilotLevel() > lv0) news.push(T('lvlUp', { l: pilotLevel() }));
+  $('rMis').innerHTML = mdone.map(function (x) { return '<div>✔ ' + x.replace(/</g, '') + '</div>'; }).join('');
   var was = [], st = S.st;
   for (i = 0; i < TRAILS.length; i++) was.push(trailOpen(i));
   st.stars += R.stars; st.gold += R.gold; st.nears += R.nears; st.acro |= R.acro;
@@ -1370,7 +1562,7 @@ function crash(cause) {
   if (news.length) { $('rNew').textContent = T('unlocked', { x: news.join(' · ') }); Snd.unlock(); }
   else if (nx) $('rNew').textContent = T('nextAt', { n: nx });
   else { var ng = nextTrail(); $('rNew').textContent = ng < 0 ? '' : T('nextGoal', { x: reqText('t', ng) }); }
-  var tip = R.stallT > 1.2 ? 'tipStall' : (G.power < 0.6 && dist < 90) ? 'tipPower' : R.thermals === 0 ? 'tipThermal' : R.nears === 0 ? 'tipNear' : 'tipStars';
+  var tip = R.stallT > 1.2 ? 'tipStall' : (G.power < 0.6 && dist < 90) ? 'tipPower' : R.thermals === 0 ? 'tipThermal' : (S.flights % 2 === 0) ? 'tipSlow' : R.nears === 0 ? 'tipNear' : 'tipStars';
   $('rTip').textContent = T(tip);
   $('card').style.animation = 'none'; void $('card').offsetWidth; $('card').style.animation = '';
   $('stick').classList.remove('on'); inp.ptr = false;
@@ -1541,7 +1733,8 @@ function updateFx(dt) {
         var gx = ((((n * 0.137) % 1) * span + t * o.dir * (15 + (n % 5) * 2.5)) % span + span) % span - span / 2;
         var gy = 2 + ((n * 0.371) % 1) * 20 + Math.sin(t * 2 + n) * 0.4;
         dummy.position.set(cx + gx, gy + (Math.abs(gx) > 22 ? (Math.abs(gx) - 22) * 0.5 : 0), -gd);
-        dummy.rotation.set(0, 0, 0); dummy.scale.set(0.6 + (n % 4) * 0.3, 1, 1); dummy.updateMatrix(); gfx.streaks.setMatrixAt(nk++, dummy.matrix);
+        var scx = dummy.position.x - camera.position.x, scy = dummy.position.y - camera.position.y, scz = dummy.position.z - camera.position.z, sfade = smooth(40, 160, scx * scx + scy * scy + scz * scz);
+        dummy.rotation.set(0, 0, 0); dummy.scale.set((0.6 + (n % 4) * 0.3) * sfade, sfade, 1); dummy.updateMatrix(); gfx.streaks.setMatrixAt(nk++, dummy.matrix);
       }
     }
   }
@@ -1649,7 +1842,7 @@ function updateHud(dt) {
   if (R.stars !== hud.stars) { hud.stars = R.stars; $('starN').textContent = R.stars; }
   if (R.pts !== hud.pts) { hud.pts = R.pts; $('pts').textContent = R.pts + ' pts'; }
   if (R.combo !== hud.combo) { hud.combo = R.combo; $('comboN').textContent = T('combox') + ' x' + R.combo; $('combo').classList.toggle('on', R.combo >= 2); }
-  if (R.combo >= 2) $('comboFill').style.transform = 'scaleX(' + clamp(R.comboT / 5, 0, 1).toFixed(3) + ')';
+  if (R.combo >= 2) $('comboFill').style.transform = 'scaleX(' + clamp(R.comboT / comboMax(), 0, 1).toFixed(3) + ')';
   $('speedFill').style.transform = 'scaleX(' + clamp((P.v - 3) / 16, 0.02, 1).toFixed(3) + ')';
   var low = P.v < VSTALL + 0.9;
   if (low !== hud.low) { hud.low = low; $('speed').classList.toggle('low', low); }
@@ -1672,11 +1865,14 @@ function updateTexts() {
   $('lStars').textContent = T('stars'); $('lCombo').textContent = T('combo'); $('lPts').textContent = T('points');
   $('bLang').textContent = lang.toUpperCase(); $('bMute').innerHTML = S.mute ? ICON_OFF : ICON_ON;
   $('bFree').textContent = T('free'); $('bDaily').textContent = T('daily');
-  $('bFree').classList.toggle('act', G.mode === 'free'); $('bDaily').classList.toggle('act', G.mode === 'daily');
+  $('bFree').classList.toggle('act', G.mode === 'free' && G.world !== 'canyon'); $('bDaily').classList.toggle('act', G.mode === 'daily');
+  $('bCanyon').textContent = T('canyon') + (canyonOpen() ? '' : ' · ' + CANYON_NEED + ' m');
+  $('bCanyon').classList.toggle('lock', !canyonOpen()); $('bCanyon').classList.toggle('act', G.mode === 'free' && G.world === 'canyon');
+  showMissions();
   $('bPlaneT').textContent = T('plane'); $('bPlaneDot').style.background = skinCss(S.skin);
   $('hC').textContent = T('colors'); $('hF').textContent = T('folds'); $('hT').textContent = T('trails'); $('hclose').textContent = T('ok');
   $('rotT').textContent = T('rotate'); $('rotT2').textContent = T('rotate2');
-  $('mode').textContent = T('dailyTag', { d: dateLabel() });
+  $('mode').textContent = T('dailyTag', { d: dateLabel() }) + (G.mode === 'daily' && G.canyon ? ' · ' + T('canyon') : '');
   var b = bestOf(), lbl = b > 0 ? (G.mode === 'daily' ? T('today') : T('record')) + ': ' + b + ' m' : '';
   $('tbest').textContent = lbl; $('rbest').textContent = lbl;
   if (G.state === 'fly') $('hint').textContent = T(G.lastInput === 'touch' ? 'hintTouch' : 'hintKeys');
@@ -1715,7 +1911,12 @@ function openHangar(on) { G.hangar = on; if (on) buildHangar(); $('hangar').clas
 function initUi() {
   $('bMute').addEventListener('click', function () { S.mute = !S.mute; save(); Snd.resume(); Snd.setMute(S.mute); updateTexts(); if (!S.mute) Snd.click(); this.blur(); });
   $('bLang').addEventListener('click', function () { lang = lang === 'es' ? 'en' : 'es'; S.lang = lang; save(); Snd.resume(); Snd.click(); updateTexts(); rebuildRecordGate(); if (G.hangar) buildHangar(); this.blur(); });
-  $('bFree').addEventListener('click', function () { Snd.resume(); Snd.click(); this.blur(); if (G.mode !== 'free') { setMode('free'); if (G.state !== 'title') goReady(); } });
+  $('bFree').addEventListener('click', function () { Snd.resume(); Snd.click(); this.blur(); if (G.mode !== 'free' || G.world === 'canyon') { setMode('free', 'valley'); if (G.state !== 'title') goReady(); } });
+  $('bCanyon').addEventListener('click', function () {
+    Snd.resume(); Snd.click(); this.blur();
+    if (!canyonOpen()) { toast2(T('worldLock', { n: CANYON_NEED, a: S.maxDist || 0 }), false); return; }
+    if (G.mode !== 'free' || G.world !== 'canyon') { setMode('free', 'canyon'); if (G.state !== 'title') goReady(); }
+  });
   $('bDaily').addEventListener('click', function () { Snd.resume(); Snd.click(); this.blur(); if (G.mode !== 'daily') { setMode('daily'); if (G.state !== 'title') goReady(); } });
   $('bPlane').addEventListener('click', function () { Snd.resume(); Snd.click(); this.blur(); openHangar(true); });
   $('hclose').addEventListener('click', function () { Snd.click(); openHangar(false); });
@@ -1725,9 +1926,9 @@ function initUi() {
     if (!b) return;
     var k = b.getAttribute('data-k'), i = parseInt(k.slice(1), 10), m = S.maxDist || 0;
     var locked = k[0] === 's' ? SKINS[i].need > m : k[0] === 'f' ? FOLDS[i].need > m : !trailOpen(i);
-    if (locked) { buildHangar(reqText(k[0], i)); return; }
+    if (locked) { buildHangar(reqText(k[0], i) + (k[0] === 'f' ? ' · ' + T('fd' + i) : k[0] === 't' ? ' · ' + T('td' + i) : '')); return; }
     if (k[0] === 's') S.skin = i; else if (k[0] === 'f') S.fold = i; else S.trail = i;
-    save(); Snd.click(); plane.setLook(S.skin, S.fold); ghost.setLook(0, S.fold); applyTrail(); buildHangar(); updateTexts();
+    save(); Snd.click(); plane.setLook(S.skin, S.fold); ghost.setLook(0, S.fold); applyTrail(); buildHangar(k[0] === 'f' ? T('fd' + i) : k[0] === 't' ? T('td' + i) : ''); updateTexts();
   });
   $('rotate').addEventListener('click', function () { this.classList.remove('need'); });
 }
@@ -1895,7 +2096,7 @@ function botInput(mode) {
 }
 
 window.__PD = {
-  G: G, P: P, R: R, inp: inp, trailOpen: trailOpen, look: function () { plane.setLook(S.skin, S.fold); applyTrail(); }, ghostPos: function () { return ghost.group.visible ? [ghost.group.position.x, ghost.group.position.y, -ghost.group.position.z, ghost.mat.opacity] : null; }, update: function (dt) { update(dt); }, buildChunk: function (k) { var v = new ChunkView(G.W, k); v.dispose(); }, peek: function (d, alt, xo, yaw) { goReady(); launch(0.5); G.freeze = true; G.hintT = 0; P.d = d; P.x = G.W.center(d) + (xo || 0); P.y = G.W.ground(P.x, d) + alt; P.yaw = yaw || 0; P.pitch = -0.05; P.v = 10; cam.snap = true; ensureViews(true); }, world: function (seed) { G.W = new World(seed, false); G.views.forEach(function (v) { v.dispose(); }); G.views.clear(); placeOnHill(); }, S: function () { return S; }, goReady: goReady, launch: launch, setMode: setMode, simStep: simStep,
+  G: G, P: P, R: R, inp: inp, level: pilotLevel, launchBonus: launchBonus, trailOpen: trailOpen, look: function () { plane.setLook(S.skin, S.fold); applyTrail(); }, ghostPos: function () { return ghost.group.visible ? [ghost.group.position.x, ghost.group.position.y, -ghost.group.position.z, ghost.mat.opacity] : null; }, update: function (dt) { update(dt); }, buildChunk: function (k) { var v = new ChunkView(G.W, k); v.dispose(); }, peek: function (d, alt, xo, yaw) { goReady(); launch(0.5); G.freeze = true; G.hintT = 0; P.d = d; P.x = G.W.center(d) + (xo || 0); P.y = G.W.ground(P.x, d) + alt; P.yaw = yaw || 0; P.pitch = -0.05; P.v = 10; cam.snap = true; ensureViews(true); }, world: function (seed) { G.W = new World(seed, false); G.views.forEach(function (v) { v.dispose(); }); G.views.clear(); placeOnHill(); }, S: function () { return S; }, goReady: goReady, launch: launch, setMode: setMode, simStep: simStep,
   bot: function (o) {
     goReady(); launch(o.power === undefined ? 0.8 : o.power);
     var h = 1 / 60, t = 0, tr = [], W = G.W;
