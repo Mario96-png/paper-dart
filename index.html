@@ -30,10 +30,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
 #stars{top:calc(2.2vmin + env(safe-area-inset-top));left:calc(2.6vmin + env(safe-area-inset-left));font-size:clamp(22px,6vmin,46px);text-shadow:var(--sh);line-height:1.05;font-variant-numeric:tabular-nums}
 #stars .ic{color:#ffe14d}
 #pts{font-size:clamp(13px,3vmin,22px);opacity:.92;margin-top:.25em}
-#combo{top:calc(21vmin + env(safe-area-inset-top));left:50%;transform:translateX(-50%) scale(.6);opacity:0;transition:opacity .2s,transform .2s;text-align:center;text-shadow:var(--sh)}
-#combo.on{opacity:1;transform:translateX(-50%) scale(1)}
+#hmis{top:calc(17.5vmin + env(safe-area-inset-top));left:calc(2.6vmin + env(safe-area-inset-left));max-width:46vw;font-size:clamp(11px,2.6vmin,18px);line-height:1.4;text-shadow:0 1px 0 rgba(20,50,80,.5),0 2px 8px rgba(20,50,80,.45);font-weight:700}
+#hmis div{padding-left:1.25em;position:relative;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+#hmis div:before{content:"";position:absolute;left:.12em;top:.36em;width:.56em;height:.56em;border-radius:50%;border:2px solid #fff}
+#hmis div b{font-weight:800;color:#bff3ff;margin-left:.35em}
+#hmis div.done{color:#ffe14d;opacity:1;animation:pulse .5s ease-out}
+#hmis div.done:before{content:"✔";border:0;top:-.05em;left:0;width:auto;height:auto;color:#ffe14d}
+#hmis div.done b{color:#ffe14d}
+#hmis div.fail{opacity:.45;text-decoration:line-through}
+#combo{top:calc(14vmin + env(safe-area-inset-top));right:calc(2.6vmin + env(safe-area-inset-right));transform:scale(.6);transform-origin:100% 0;opacity:0;transition:opacity .2s,transform .2s;text-align:right;text-shadow:var(--sh)}
+#combo.on{opacity:1;transform:scale(1)}
 #comboN{font-size:clamp(22px,6.4vmin,50px);color:#ffe14d;line-height:1}
-#comboBar{width:clamp(80px,22vmin,170px);height:clamp(5px,1.1vmin,9px);border-radius:9px;background:rgba(10,40,70,.35);margin:.35em auto 0;overflow:hidden}
+#comboBar{width:clamp(80px,22vmin,170px);height:clamp(5px,1.1vmin,9px);border-radius:9px;background:rgba(10,40,70,.35);margin:.35em 0 0 auto;overflow:hidden}
 #comboFill{height:100%;width:100%;background:#ffe14d;border-radius:9px;transform-origin:0 50%}
 #speed{left:50%;bottom:calc(3vmin + env(safe-area-inset-bottom));transform:translateX(-50%);width:clamp(140px,38vmin,300px)}
 #speedBar{height:clamp(8px,1.8vmin,14px);border-radius:99px;background:rgba(10,40,70,.38);overflow:hidden;position:relative;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
@@ -116,7 +124,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
 #rDist small{font-size:.42em;margin-left:.12em}
 #rRec{font-size:clamp(15px,4vmin,30px);margin-top:.2em}
 #rRec.new{color:#fff;background:#ffb300;display:inline-block;padding:.15em .8em;border-radius:99px;animation:bob .7s ease-in-out infinite}
-#rRow{display:flex;justify-content:center;gap:clamp(12px,4.5vmin,44px);margin-top:clamp(8px,2.4vmin,22px)}
+#rRow{display:flex;justify-content:center;gap:clamp(10px,3.6vmin,36px);margin-top:clamp(8px,2.4vmin,22px)}
 #rRow div{font-size:clamp(20px,5.6vmin,44px);line-height:1.05;font-variant-numeric:tabular-nums}
 #rRow span{display:block;font-size:clamp(10px,2.3vmin,17px);color:#6b88a3;text-transform:uppercase;letter-spacing:.05em;margin-top:.3em}
 #rRow .st{color:#e79a00}
@@ -160,6 +168,28 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
 @media (max-height:440px){#hbox{padding:8px 12px}#hbox h3{margin:.15em 0 .3em}.sw{margin-bottom:.3em}.sw button{padding:.35em .2em;gap:.25em}#hclose{margin-top:.2em;padding:.35em 1.4em}}
 #hclose{margin-top:.5em;background:#ff5a3c;color:#fff;border-radius:99px;padding:.5em 1.6em;font-size:clamp(14px,3.5vmin,26px);box-shadow:0 .5vmin 0 #b5321c}
 
+/* ---------- tienda de mejoras ---------- */
+#shop{inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,40,70,.45);pointer-events:auto}
+#shop.on{display:flex}
+#sbox{background:#fff;color:#1d3b57;border-radius:clamp(16px,4vmin,30px);padding:clamp(10px,3vmin,26px) clamp(12px,3.6vmin,30px);width:min(94vw,clamp(320px,96vmin,620px));max-height:94vh;overflow:auto;text-align:center;box-shadow:0 2vmin 5vmin rgba(10,40,70,.4);touch-action:pan-y;overscroll-behavior:contain}
+#sbox h3{font-size:clamp(14px,3.4vmin,24px);color:#e79a00;margin:0 0 .4em}
+.up{display:flex;align-items:center;gap:clamp(6px,1.8vmin,14px);text-align:left;padding:clamp(3px,1vmin,8px) 0;border-top:2px solid #eef5fb}
+.up>div{flex:1;min-width:0}
+.up b{font-size:clamp(13px,3.2vmin,22px);display:block;line-height:1.1}
+.up small{font-size:clamp(10px,2.4vmin,16px);color:#6b88a3;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:3px;flex:none}
+.pips i{width:clamp(9px,2.2vmin,15px);height:clamp(13px,3.4vmin,22px);border-radius:3px;background:#dbe7f1}
+.pips i.on{background:#ffb300}
+.up button{flex:none;min-width:clamp(62px,15vmin,104px);padding:.45em .6em;border-radius:99px;background:#ff5a3c;color:#fff;font-size:clamp(12px,3vmin,21px);box-shadow:0 .4vmin 0 #b5321c}
+.up button.no{background:#dbe7f1;color:#8aa2b8;box-shadow:none}
+.up button.max{background:none;color:#0f9d6b;box-shadow:none}
+#sTip{font-size:clamp(10px,2.4vmin,16px);color:#6b88a3;font-weight:700;margin:.5em 0 .2em;border-top:2px solid #eef5fb;padding-top:.5em}
+#sclose{margin-top:.3em;background:#1d6fb8;color:#fff;border-radius:99px;padding:.45em 1.6em;font-size:clamp(14px,3.4vmin,24px);box-shadow:0 .5vmin 0 #134c80}
+#bShop{color:#a86800}
+#bShop.can{background:#ffe14d;color:#5a3800;animation:bob 1s ease-in-out infinite}
+#misL span{color:#ffe14d;font-weight:800;white-space:nowrap}
+#rMis span{color:#e79a00;white-space:nowrap}
+
 /* ---------- stick ---------- */
 #stick{width:0;height:0;display:none}
 #stick.on{display:block}
@@ -186,6 +216,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
     <div id="warn"></div>
     <div id="gustL" class="gust"><span>›</span><span>›</span><span>›</span></div>
     <div id="gustR" class="gust"><span>‹</span><span>‹</span><span>‹</span></div>
+    <div id="hmis"></div>
   </div>
   <div id="mode"></div>
   <div id="flash"></div>
@@ -217,6 +248,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
         <div class="st"><b id="rStars">0</b><span id="lStars"></span></div>
         <div><b id="rCombo">0</b><span id="lCombo"></span></div>
         <div><b id="rPts">0</b><span id="lPts"></span></div>
+        <div class="st"><b id="rEarn">0</b><span id="lEarn"></span></div>
       </div>
       <div id="rMis"></div>
       <div id="rNew"></div>
@@ -234,6 +266,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;pointe
     <button class="pill" id="bCanyon" data-ui></button>
     <button class="pill" id="bDaily" data-ui></button>
     <button class="pill" id="bPlane" data-ui><i id="bPlaneDot"></i><span id="bPlaneT"></span></button>
+    <button class="pill" id="bShop" data-ui></button>
+  </div>
+
+  <div id="shop" data-ui>
+    <div id="sbox" data-ui>
+      <h3 id="sT"></h3>
+      <div id="sList"></div>
+      <div id="sTip"></div>
+      <button id="sclose" data-ui></button>
+    </div>
   </div>
 
   <div id="hangar" data-ui>
@@ -312,7 +354,11 @@ var STR = {
     again: 'Toca para volver a lanzar',
     daily: 'Reto diario', free: 'Valle', today: 'Marca de hoy', dailyTag: 'Reto diario · {d}',
     canyon: 'Cañón', newWorld: 'Mundo nuevo: Cañón', worldLock: 'Cañón: llega a {n} m (llevas {a} m)',
-    misTitle: 'Misiones · Nivel {l}', lvlUp: 'Nivel {l}: lanzas más fuerte',
+    misTitle: 'Misiones · Nivel {l}', lvlUp: 'Nivel {l}: +{n} ★', misDone: '¡Misión cumplida!', earned: 'Para mejoras',
+    h_dist: 'Distancia', h_stars: 'Estrellas', h_gold: 'Doradas', h_near: 'Casi-choques', h_combo: 'Combo', h_therm: 'Térmicas', h_pts: 'Puntos', h_nostar: 'Sin coger estrellas', h_tstars: 'Estrellas (varios vuelos)', h_canyon: 'Distancia en el Cañón',
+    shop: 'Mejoras', shopT: 'Mejoras · tienes {n} ★', shopTip: 'Las estrellas que coges y las misiones pagan las mejoras. Son para siempre.', maxed: 'Máx.', ok2: 'Listo',
+    up_launch: 'Lanzamiento', ud_launch: 'Sales más rápido', up_glide: 'Planeo', ud_glide: 'Pierdes altura más despacio', up_therm: 'Térmicas', ud_therm: 'Las térmicas te elevan más',
+    up_magnet: 'Imán', ud_magnet: 'Coges estrellas desde más lejos', up_boost: 'Empuje', ud_boost: 'Estrellas y casi-choques empujan más',
     m_dist: 'Vuela {n} m', m_stars: 'Estrellas en un vuelo: {n}', m_gold: 'Doradas en un vuelo: {n}', m_near: 'Casi-choques en un vuelo: {n}',
     m_combo: 'Consigue un combo x{n}', m_therm: 'Térmicas en un vuelo: {n}', m_pts: 'Haz {n} puntos en un vuelo', m_nostar: 'Vuela {n} m sin coger estrellas',
     m_perfect: 'Haz un lanzamiento perfecto', m_houses: 'Cruza entre dos casas', m_bridge: 'Pasa bajo un puente o arco', m_blades: 'Pasa entre las aspas',
@@ -357,7 +403,11 @@ var STR = {
     again: 'Tap to throw again',
     daily: 'Daily challenge', free: 'Valley', today: "Today's best", dailyTag: 'Daily challenge · {d}',
     canyon: 'Canyon', newWorld: 'New world: Canyon', worldLock: 'Canyon: reach {n} m (best so far {a} m)',
-    misTitle: 'Missions · Level {l}', lvlUp: 'Level {l}: stronger throw',
+    misTitle: 'Missions · Level {l}', lvlUp: 'Level {l}: +{n} ★', misDone: 'Mission complete!', earned: 'For upgrades',
+    h_dist: 'Distance', h_stars: 'Stars', h_gold: 'Gold stars', h_near: 'Close calls', h_combo: 'Combo', h_therm: 'Thermals', h_pts: 'Points', h_nostar: 'Without taking a star', h_tstars: 'Stars (across flights)', h_canyon: 'Distance in the Canyon',
+    shop: 'Upgrades', shopT: 'Upgrades · you have {n} ★', shopTip: 'Stars you collect and missions pay for upgrades. They are permanent.', maxed: 'Max', ok2: 'Done',
+    up_launch: 'Throw', ud_launch: 'You launch faster', up_glide: 'Glide', ud_glide: 'You lose height more slowly', up_therm: 'Thermals', ud_therm: 'Thermals lift you higher',
+    up_magnet: 'Magnet', ud_magnet: 'Grab stars from further away', up_boost: 'Boost', ud_boost: 'Stars and close calls push harder',
     m_dist: 'Fly {n} m', m_stars: 'Stars in one flight: {n}', m_gold: 'Gold stars in one flight: {n}', m_near: 'Close calls in one flight: {n}',
     m_combo: 'Get a x{n} combo', m_therm: 'Thermals in one flight: {n}', m_pts: 'Score {n} points in one flight', m_nostar: 'Fly {n} m without taking a star',
     m_perfect: 'Do a perfect throw', m_houses: 'Fly between two houses', m_bridge: 'Fly under a bridge or arch', m_blades: 'Fly through the blades',
@@ -397,7 +447,7 @@ function T(k, vars) {
 
 /* ---------------- guardado en el navegador ---------------- */
 var SKEY = 'paperdart.v1';
-var S = { v: 1, lang: null, mute: false, best: 0, bestPts: 0, maxDist: 0, skin: 0, fold: 0, ghost: null, daily: { date: '', best: 0, ghost: null }, flights: 0, tip: 0, trail: 0, w2: { best: 0, ghost: null }, ms: [], md: 0, st: { stars: 0, gold: 0, nears: 0, combo: 0, days: 0, lastDay: '', acro: 0 } };
+var S = { v: 1, lang: null, mute: false, best: 0, bestPts: 0, maxDist: 0, skin: 0, fold: 0, ghost: null, daily: { date: '', best: 0, ghost: null }, flights: 0, tip: 0, trail: 0, w2: { best: 0, ghost: null }, ms: [], md: 0, bank: -1, up: { launch: 0, glide: 0, therm: 0, magnet: 0, boost: 0 }, st: { stars: 0, gold: 0, nears: 0, combo: 0, days: 0, lastDay: '', acro: 0 } };
 (function loadSave() {
   try {
     var raw = window.localStorage.getItem(SKEY);
@@ -412,6 +462,12 @@ var S = { v: 1, lang: null, mute: false, best: 0, bestPts: 0, maxDist: 0, skin: 
   for (var i = 0; i < num.length; i++) S.st[num[i]] = Math.max(0, Math.floor(+S.st[num[i]] || 0));
   S.st.lastDay = String(S.st.lastDay || '');
   if (S.daily.date && !S.st.days) { S.st.days = 1; S.st.lastDay = S.daily.date; }   // partidas guardadas antes de las estelas
+  if (!S.up || typeof S.up !== 'object') S.up = {};
+  var ups = ['launch', 'glide', 'therm', 'magnet', 'boost'];
+  for (i = 0; i < ups.length; i++) S.up[ups[i]] = clamp(Math.floor(+S.up[ups[i]] || 0), 0, 5);
+  /* partidas anteriores a la tienda: se abonan las estrellas y misiones que ya llevaban */
+  if (!(S.bank >= 0)) S.bank = S.st.stars + 4 * S.st.gold + 20 * S.md;
+  S.bank = Math.floor(S.bank);
 })();
 function save() { try { window.localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { } }
 function todayKey() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
@@ -432,6 +488,12 @@ var FOLDS = [
   { need: 700, len: 2.05, span: 1.95, keel: 0.27, dih: 0.13, tip: 0, cut: 0.38, g: 0.9, dr: 0.9, tn: 1.12, th: 1.05, wd: 0.9 },
   { need: 900, len: 1.5, span: 2.35, keel: 0.22, dih: 0.2, tip: 0.16, cut: 0.16, g: 0.8, dr: 1, tn: 0.88, th: 1.2, wd: 1.3 }
 ];
+/* mejoras permanentes: se compran con estrellas */
+var UPG = ['launch', 'glide', 'therm', 'magnet', 'boost'], UP_COST = [20, 45, 80, 130, 200];
+function upMul(k) {
+  var t = S.up[k] || 0;
+  return k === 'launch' ? 0.5 * t : k === 'glide' ? 1 - 0.025 * t : k === 'therm' ? 1 + 0.04 * t : k === 'magnet' ? (1 + 0.1 * t) * (1 + 0.1 * t) : 1 + 0.15 * t;
+}
 /* estelas: se ganan con logros, no con metros */
 var TRAILS = [
   { hex: 0xffffff },
@@ -664,7 +726,7 @@ World.prototype.chunk = function (k) {
   function star(x, d, above, gold) { var s = { x: x, d: d, y: W.ground(x, d) + above, gold: !!gold, got: false }; C.stars.push(s); return s; }
   /* térmica de salida: una por tramo, siempre. "mini" = térmica extra, más pequeña, antes de un obstáculo */
   function thermal(x, d, mini) {
-    var th = { x: x, d: d, r: mini ? 8 : Math.max(9.2, 10.5 - 0.1 * k), str: (mini ? 0.8 : 1) * Math.max(5.9, 7.6 - 0.14 * k), base: W.ground(x, d), inside: false, k: k, mini: !!mini };
+    var th = { x: x, d: d, r: mini ? 8 : Math.max(8.4, 10.5 - 0.1 * k), str: (mini ? 0.8 : 1) * Math.max(4.6, 7.6 - 0.14 * k), base: W.ground(x, d), inside: false, k: k, mini: !!mini };
     C.thermals.push(th); return th;
   }
   function clearOf(x, d, m) {
@@ -1254,7 +1316,9 @@ var MISSIONS = {
   canyon: { n: function (L) { return 100 + 40 * Math.min(L, 15); }, v: function () { return G.canyon ? R.dist : 0; }, need: 300, cap: 1 }
 };
 function pilotLevel() { return 1 + Math.floor((S.md || 0) / 3); }
-function launchBonus() { return Math.min(3, 0.15 * (pilotLevel() - 1)); }
+function launchBonus() { return upMul('launch'); }
+function missionReward() { return 15 + 5 * Math.min(pilotLevel(), 10); }
+function canBuy() { for (var i = 0; i < UPG.length; i++) if (S.up[UPG[i]] < 5 && S.bank >= UP_COST[S.up[UPG[i]]]) return true; return false; }
 function missionText(m) { return T('m_' + m.t, { n: m.n }) + (MISSIONS[m.t].cum ? ' (' + Math.min(m.p || 0, m.n) + '/' + m.n + ')' : ''); }
 function ensureMissions() {
   var L = pilotLevel(), max = S.maxDist || 0, i, t, pool, def, n;
@@ -1278,16 +1342,40 @@ function evalMissions() {                       // al acabar el vuelo: devuelve 
   for (i = 0; i < S.ms.length; i++) {
     m = S.ms[i]; def = MISSIONS[m.t];
     if (def.cum) { m.p = (m.p || 0) + def.cum(); v = m.p; } else v = def.v();
-    if (v >= m.n) { done.push(T('m_' + m.t, { n: m.n })); S.md = (S.md || 0) + 1; S.lastMs = m.t; } else keep.push(m);
+    if (v >= m.n) { var rw = missionReward(); S.bank += rw; R.earn += rw; done.push(T('m_' + m.t, { n: m.n }) + ' <span>+' + rw + ' ★</span>'); S.md = (S.md || 0) + 1; S.lastMs = m.t; } else keep.push(m);
   }
   S.ms = keep; ensureMissions();
   return done;
+}
+/* misiones en pantalla durante el vuelo: progreso en vivo y aviso al cumplirlas */
+function misValue(m) { var def = MISSIONS[m.t]; return def.cum ? (m.p || 0) + def.cum() : def.v(); }
+function startMisHud() {
+  var h = '', i;
+  ensureMissions();
+  G.misLive = S.ms.map(function (m) { return { m: m, done: false, txt: '', fail: false }; });
+  for (i = 0; i < G.misLive.length; i++) h += '<div></div>';
+  $('hmis').innerHTML = h;
+}
+function updateMisHud() {
+  if (G.state !== 'fly' || !G.misLive) return;
+  var els = $('hmis').children, i, L, m, v, txt, fail;
+  for (i = 0; i < G.misLive.length; i++) {
+    L = G.misLive[i]; m = L.m; if (L.done || !els[i]) continue;
+    v = misValue(m); fail = m.t === 'nostar' && R.cleanD >= 0 && R.cleanD < m.n;
+    txt = m.n > 1 ? T('h_' + m.t) + '<b>' + (m.t === 'combo' ? 'x' : '') + Math.min(v, m.n) + '/' + m.n + (MISSIONS[m.t].cap ? ' m' : '') + '</b>' : T('m_' + m.t, { n: m.n });
+    if (txt !== L.txt) { L.txt = txt; els[i].innerHTML = txt; }
+    if (fail !== L.fail) { L.fail = fail; els[i].classList.toggle('fail', fail); }
+    if (v >= m.n && G.flightT > 0.9) {
+      L.done = true; els[i].classList.add('done');
+      toast2(T('misDone') + ' +' + missionReward() + ' ★', true); Snd.perfect();
+    }
+  }
 }
 function showMissions() {
   var h = '', i;
   ensureMissions();
   $('misH').textContent = T('misTitle', { l: pilotLevel() });
-  for (i = 0; i < S.ms.length; i++) h += '<div>' + missionText(S.ms[i]).replace(/</g, '') + '</div>';
+  for (i = 0; i < S.ms.length; i++) h += '<div>' + missionText(S.ms[i]).replace(/</g, '') + ' <span>+' + missionReward() + ' ★</span></div>';
   $('misL').innerHTML = h;
 }
 
@@ -1340,7 +1428,7 @@ function setState(s) {
   cl.remove('s-title', 's-ready', 's-fly', 's-crash'); cl.add('s-' + s); G.state = s;
 }
 function resetRun() {
-  R.stars = 0; R.gold = 0; R.combo = 0; R.comboT = 0; R.bestCombo = 0; R.pts = 0; R.nears = 0; R.thermals = 0; R.mile = 0; R.newRec = false; R.lastHouse = -9; R.stallT = 0; R.dist = 0; R.cause = ''; R.acro = 0; R.perfect = false; R.cleanD = -1;
+  R.stars = 0; R.gold = 0; R.combo = 0; R.comboT = 0; R.bestCombo = 0; R.pts = 0; R.nears = 0; R.thermals = 0; R.mile = 0; R.newRec = false; R.lastHouse = -9; R.stallT = 0; R.dist = 0; R.cause = ''; R.acro = 0; R.perfect = false; R.cleanD = -1; R.earn = 0;
 }
 function goReady() {
   G.W.resetRun(); placeOnHill(); resetRun();
@@ -1371,7 +1459,7 @@ function launch(p) {
   P.v = 10.5 + 8.5 * p + (perfect ? 1.2 : 0) + launchBonus(); P.pitch = 0.16; R.perfect = perfect;
   G.power = p; G.flightT = 0; G.fovKick = 1; G.hintT = S.flights < 3 ? 5 : 0; G.slowT = 0;
   rec = []; recT = 0; ghostData = decodeGhost(ghostOf());
-  resetTrail(); setState('fly');
+  resetTrail(); setState('fly'); startMisHud();
   Snd.launch(p);
   if (perfect) { toast2(T('perfect'), true); Snd.perfect(); }
   $('hint').textContent = T(G.lastInput === 'touch' ? 'hintTouch' : 'hintKeys');
@@ -1436,14 +1524,15 @@ function simStep(h) {
       }
     }
   }
-  lift *= F.th; wind *= F.wd;
+  lift *= F.th * upMul('therm'); wind *= F.wd;
   P.lift = lift; P.wind = wind;
-  var sink = SINK0 * F.g + st * st * 5.2;
+  var sink = SINK0 * F.g * upMul('glide') + st * st * 5.2;
   var top = W.ground(P.x, P.d) + 75; if (P.y > top) sink += (P.y - top) * 0.25;
   P.x += (Math.sin(P.yaw) * cp * P.v + wind * 0.85) * h;
   P.d += Math.cos(P.yaw) * cp * P.v * h;
   P.y += (sp * P.v - sink + lift) * h;
   P.roll += (P.bank + clamp(wind * 0.07, -0.4, 0.4) - P.roll) * (1 - Math.exp(-h * 9));
+  R.dist = P.d > 0 ? Math.floor(P.d) : 0;
 
   recT += h;
   if (recT >= 1 / 15) { recT -= 1 / 15; if (rec.length < 6 * 15 * 180) rec.push(P.x, P.y, P.d, P.yaw, P.pitch, P.roll); }
@@ -1483,7 +1572,7 @@ function simStep(h) {
       if (s.got) continue;
       dz = P.d - s.d; if (dz < -3.6 || dz > 3.6) continue;
       dx = P.x - s.x; dy = P.y - s.y;
-      if (dx * dx + dy * dy + dz * dz < (s.gold ? 3.1 : 5.3) * (perk === 'magnet' ? 2.1 : 1)) collect(s);
+      if (dx * dx + dy * dy + dz * dz < (s.gold ? 3.1 : 5.3) * (perk === 'magnet' ? 2.1 : 1) * upMul('magnet')) collect(s);
     }
   }
 
@@ -1502,7 +1591,7 @@ function collect(s) {
   if (R.cleanD < 0) R.cleanD = Math.max(0, Math.floor(s.d));
   R.combo++; R.comboT = comboMax(); if (R.combo > R.bestCombo) R.bestCombo = R.combo;
   var pts = addPts((s.gold ? 50 : 10) * R.combo);
-  P.v = Math.min(P.v + (s.gold ? (perkIs('gold') ? 3.3 : 2.2) : 0.3), 24);
+  P.v = Math.min(P.v + (s.gold ? (perkIs('gold') ? 3.3 : 2.2) : 0.3) * upMul('boost'), 24);
   if (s.gold) { Snd.gold(R.combo); flash(true); toast2('★ +' + pts, true); G.fovKick = Math.max(G.fovKick, 0.5); }
   else { Snd.star(R.combo); if (R.combo > 1) toast2('+' + pts, false); }
   burst(s.x, s.y, s.d + 2, s.gold ? 14 : 7, s.gold ? 0xffc21a : 0xfff7cf, 5, 1.5, P.v * 0.9);
@@ -1510,14 +1599,14 @@ function collect(s) {
 }
 function nearMiss(o) {
   R.nears++; var pts = addPts(25);
-  P.v = Math.min(P.v + (perkIs('near') ? 1.6 : 0.8), 24);
+  P.v = Math.min(P.v + (perkIs('near') ? 1.6 : 0.8) * upMul('boost'), 24);
   if (R.combo > 0) R.comboT = comboMax();
   flash(false); G.shake = 0.25; G.fovKick = Math.max(G.fovKick, 0.45);
   toast2(T('near') + ' +' + pts, false); Snd.near();
 }
 function special(kind, o) {
   var ac = perkIs('acro'), pts = addPts(ac ? 200 : 100);
-  R.nears++; P.v = Math.min(P.v + (ac ? 3 : 1.5), 24); if (R.combo > 0) R.comboT = comboMax();
+  R.nears++; P.v = Math.min(P.v + (ac ? 3 : 1.5) * upMul('boost'), 24); if (R.combo > 0) R.comboT = comboMax();
   R.acro |= kind === 'houses' ? 1 : kind === 'bridge' ? 2 : 4;
   o.sp = true; flash(true); G.shake = 0.3; G.fovKick = Math.max(G.fovKick, 0.6);
   toast2(T(kind) + ' +' + pts, true); Snd.special();
@@ -1540,9 +1629,10 @@ function crash(cause) {
     for (i = 0; i < FOLDS.length; i++) if (FOLDS[i].need > prevMax && FOLDS[i].need <= dist) news.push(T('fo' + i));
   }
   if (prevMax < CANYON_NEED && dist >= CANYON_NEED) news.push(T('newWorld'));
+  R.earn = R.stars + 4 * R.gold; S.bank += R.earn;          // cada estrella vale 1 ★; cada dorada, 5
   var lv0 = pilotLevel(), mdone = evalMissions();
-  if (pilotLevel() > lv0) news.push(T('lvlUp', { l: pilotLevel() }));
-  $('rMis').innerHTML = mdone.map(function (x) { return '<div>✔ ' + x.replace(/</g, '') + '</div>'; }).join('');
+  if (pilotLevel() > lv0) { S.bank += 50; R.earn += 50; news.push(T('lvlUp', { l: pilotLevel(), n: 50 })); }
+  $('rMis').innerHTML = mdone.map(function (x) { return '<div>✔ ' + x + '</div>'; }).join('');
   var was = [], st = S.st;
   for (i = 0; i < TRAILS.length; i++) was.push(trailOpen(i));
   st.stars += R.stars; st.gold += R.gold; st.nears += R.nears; st.acro |= R.acro;
@@ -1557,7 +1647,7 @@ function crash(cause) {
   var rr = $('rRec');
   if (isNew) { rr.className = 'new'; rr.textContent = prev > 0 ? T('newRec') : T('first'); if (prev > 0 && !R.newRec) Snd.record(); }
   else { rr.className = ''; rr.textContent = dist === prev ? T('record') + ': ' + prev + ' m' : T('missed', { n: prev - dist }) + ' (' + prev + ' m)'; }
-  $('rStars').textContent = R.stars; $('rCombo').textContent = 'x' + R.bestCombo; $('rPts').textContent = R.pts;
+  $('rStars').textContent = R.stars; $('rCombo').textContent = 'x' + R.bestCombo; $('rPts').textContent = R.pts; $('rEarn').textContent = '+' + R.earn + ' ★';
   var nx = nextUnlock();
   if (news.length) { $('rNew').textContent = T('unlocked', { x: news.join(' · ') }); Snd.unlock(); }
   else if (nx) $('rNew').textContent = T('nextAt', { n: nx });
@@ -1850,6 +1940,7 @@ function updateHud(dt) {
   if (warn !== hud.warn) { hud.warn = warn; $('warn').classList.toggle('on', warn); }
   var gs = G.state === 'fly' ? (P.wind > 1 ? 1 : P.wind < -1 ? -1 : 0) : 0;
   if (gs !== hud.gust) { hud.gust = gs; $('gustL').classList.toggle('on', gs > 0); $('gustR').classList.toggle('on', gs < 0); }
+  updateMisHud();
   if (G.hintT > 0) { G.hintT -= dt; $('hint').classList.toggle('on', G.state === 'fly' && G.hintT > 0.4); } else $('hint').classList.remove('on');
 }
 
@@ -1862,7 +1953,7 @@ function updateTexts() {
   document.documentElement.lang = lang;
   $('tag').textContent = T('tag'); $('tap').textContent = T('tap'); $('hold').textContent = T('hold');
   $('again').textContent = T('again'); $('warn').textContent = T('slow');
-  $('lStars').textContent = T('stars'); $('lCombo').textContent = T('combo'); $('lPts').textContent = T('points');
+  $('lStars').textContent = T('stars'); $('lCombo').textContent = T('combo'); $('lPts').textContent = T('points'); $('lEarn').textContent = T('earned');
   $('bLang').textContent = lang.toUpperCase(); $('bMute').innerHTML = S.mute ? ICON_OFF : ICON_ON;
   $('bFree').textContent = T('free'); $('bDaily').textContent = T('daily');
   $('bFree').classList.toggle('act', G.mode === 'free' && G.world !== 'canyon'); $('bDaily').classList.toggle('act', G.mode === 'daily');
@@ -1870,6 +1961,8 @@ function updateTexts() {
   $('bCanyon').classList.toggle('lock', !canyonOpen()); $('bCanyon').classList.toggle('act', G.mode === 'free' && G.world === 'canyon');
   showMissions();
   $('bPlaneT').textContent = T('plane'); $('bPlaneDot').style.background = skinCss(S.skin);
+  $('bShop').textContent = T('shop') + ' ★' + S.bank; $('bShop').classList.toggle('can', canBuy());
+  $('sclose').textContent = T('ok2'); $('sTip').textContent = T('shopTip'); if (G.shop) buildShop();
   $('hC').textContent = T('colors'); $('hF').textContent = T('folds'); $('hT').textContent = T('trails'); $('hclose').textContent = T('ok');
   $('rotT').textContent = T('rotate'); $('rotT2').textContent = T('rotate2');
   $('mode').textContent = T('dailyTag', { d: dateLabel() }) + (G.mode === 'daily' && G.canyon ? ' · ' + T('canyon') : '');
@@ -1907,6 +2000,18 @@ function buildHangar(info) {
     f.appendChild(b);
   }
 }
+function buildShop() {
+  var h = '', i, j, k, t, cost;
+  $('sT').textContent = T('shopT', { n: S.bank });
+  for (i = 0; i < UPG.length; i++) {
+    k = UPG[i]; t = S.up[k]; cost = UP_COST[t];
+    h += '<div class="up"><div><b>' + T('up_' + k) + '</b><small>' + T('ud_' + k) + '</small></div><span class="pips">';
+    for (j = 0; j < 5; j++) h += '<i' + (j < t ? ' class="on"' : '') + '></i>';
+    h += '</span><button data-ui data-up="' + k + '" class="' + (t >= 5 ? 'max' : S.bank >= cost ? '' : 'no') + '">' + (t >= 5 ? T('maxed') : cost + ' ★') + '</button></div>';
+  }
+  $('sList').innerHTML = h;
+}
+function openShop(on) { G.shop = on; G.hangar = on; if (on) buildShop(); $('shop').classList.toggle('on', on); if (!on) updateTexts(); }
 function openHangar(on) { G.hangar = on; if (on) buildHangar(); $('hangar').classList.toggle('on', on); }
 function initUi() {
   $('bMute').addEventListener('click', function () { S.mute = !S.mute; save(); Snd.resume(); Snd.setMute(S.mute); updateTexts(); if (!S.mute) Snd.click(); this.blur(); });
@@ -1920,6 +2025,16 @@ function initUi() {
   $('bDaily').addEventListener('click', function () { Snd.resume(); Snd.click(); this.blur(); if (G.mode !== 'daily') { setMode('daily'); if (G.state !== 'title') goReady(); } });
   $('bPlane').addEventListener('click', function () { Snd.resume(); Snd.click(); this.blur(); openHangar(true); });
   $('hclose').addEventListener('click', function () { Snd.click(); openHangar(false); });
+  $('bShop').addEventListener('click', function () { Snd.resume(); Snd.click(); this.blur(); openShop(true); });
+  $('sclose').addEventListener('click', function () { Snd.click(); openShop(false); });
+  $('shop').addEventListener('click', function (e) {
+    if (e.target === this) { openShop(false); return; }
+    var b = e.target.closest ? e.target.closest('button[data-up]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-up'), t = S.up[k];
+    if (t >= 5 || S.bank < UP_COST[t]) { pulse($('sT')); return; }
+    S.bank -= UP_COST[t]; S.up[k] = t + 1; save(); Snd.perfect(); buildShop(); updateTexts();
+  });
   $('hangar').addEventListener('click', function (e) {
     if (e.target === this) { openHangar(false); return; }
     var b = e.target.closest ? e.target.closest('button[data-k]') : null;
@@ -1978,7 +2093,7 @@ function initInput() {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (steer[c] || c === 'Space' || c === 'Enter') e.preventDefault();
     if (e.repeat) return;
-    if (c === 'Tab' || c === 'Escape' || /^F\d+$/.test(c) || c.indexOf('Shift') === 0 || c.indexOf('Control') === 0 || c.indexOf('Alt') === 0 || c.indexOf('Meta') === 0) { if (c === 'Escape' && G.hangar) openHangar(false); return; }
+    if (c === 'Tab' || c === 'Escape' || /^F\d+$/.test(c) || c.indexOf('Shift') === 0 || c.indexOf('Control') === 0 || c.indexOf('Alt') === 0 || c.indexOf('Meta') === 0) { if (c === 'Escape' && G.shop) { openShop(false); return; } if (c === 'Escape' && G.hangar) openHangar(false); return; }
     Snd.resume();
     if (c === 'KeyM') { $('bMute').click(); return; }
     if (c === 'KeyL') { $('bLang').click(); return; }
